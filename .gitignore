@@ -155,3 +155,12 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# NooblyJS Cloud (hero-co) app rules
+node_modules/
+.application/
+.temp/
+.env
+
+# Vendored packages keep their published paths (Bootstrap is under dist/), which the generic rule above ignores.
+!/public/vendor/*/dist/
