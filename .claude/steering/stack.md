@@ -9,12 +9,12 @@ tags: [hero-co, nooblyjs-cloud, steering, stack]
 # NooblyJS Cloud — Stack
 
 > **Status:** Draft v1 · 2026-11-19, revised the same day: the theme is `nooblyjs/styling/styles.css`, every
-> accelerator mounts with `mount()`, payments come from `nooblyjs-accel-payments`. What is built is `product.md`; the order is `roadmap.md`. Checked against
+> accelerator mounts with `mount()`, payments come from `nooblyjs-accl-payments`. What is built is `product.md`; the order is `roadmap.md`. Checked against
 > `nooblyjs-core` 2.0.0, `nooblyjs-accelerator-infrastructure` 0.2.0 (roadmap phase 2, mock cloud only) and
-> `nooblyjs-accel-customers` 0.3.0 (marketing MVP) on 2026-11-19; `nooblyjs-accel-payments` is new (steering, spec and
+> `nooblyjs-accl-customers` 0.3.0 (marketing MVP) on 2026-11-19; `nooblyjs-accl-payments` is new (steering, spec and
 > roadmap only). Their own docs win on how they work inside:
 > `nooblyjs-core/CLAUDE.md`, `nooblyjs-accl/.claude/steering/infrastructure-*.md`,
-> `nooblyjs-accl/.claude/spec/customer-accelerator-*.md`, `nooblyjs-accl/nooblyjs-accel-payments/.claude/steering/`.
+> `nooblyjs-accl/.claude/spec/customer-accelerator-*.md`, `nooblyjs-accl/nooblyjs-accl-payments/.claude/steering/`.
 
 ---
 
@@ -26,8 +26,8 @@ tags: [hero-co, nooblyjs-cloud, steering, stack]
 | Server | Express 5, one app owned by this repo; JSON APIs under `/api/v1`; **Server-Sent Events** for live logs, metrics and deploy progress | GraphQL, WebSockets, Next/Nest/Fastify |
 | Engineering base | **nooblyjs-core** `ServiceRegistry`: authservice, logging, caching, queueing, scheduling, working, workflow, measuring, notifying, searching, filing, dataservice; `FsStore`; `createServer`, `safeError`, `validation`, CSP helpers | Re-implementing any core service in this repo |
 | Control plane | **nooblyjs-accl-infrastructure** via `mount()`: provider contract (mock → GCP/AWS), operations engine, VMs, deploy-from-Git, Caddy endpoints, buckets, cost catalogue, activity | Calling a cloud SDK from this repo; bypassing its operations engine |
-| Customer back office | **nooblyjs-accel-customers** via `mount()`: `customer` and `marketing` modules (customer 360, consent, audit, transactional email) | Our own CRM tables; sending email outside its send pipeline |
-| Billing | **nooblyjs-accel-payments** via `mount()`: plans, metered usage, subscriptions, invoices, card capture, dunning, refunds, ledger | Card data on our servers; our own invoice or proration logic |
+| Customer back office | **nooblyjs-accl-customers** via `mount()`: `customer` and `marketing` modules (customer 360, consent, audit, transactional email) | Our own CRM tables; sending email outside its send pipeline |
+| Billing | **nooblyjs-accl-payments** via `mount()`: plans, metered usage, subscriptions, invoices, card capture, dunning, refunds, ledger | Card data on our servers; our own invoice or proration logic |
 | Browser | Plain HTML + native ES modules, **Bootstrap 5.3.3** and **Bootstrap Icons 1.11.3** from `public/vendor/` (roadmap 8.7.6), the NooblyJS theme `styles.css` (verbatim copy of `nooblyjs/styling/styles.css`), `.nj-` components in `hero-co.css` (§5) | React, TypeScript, bundlers, Tailwind, any other CSS framework; hex values in components |
 | Charts | Inline SVG drawn by one small local module (`public/js/charts.js`): area, stacked bar, meter | Chart libraries from a CDN |
 | Fonts | Bricolage Grotesque and Figtree from Google Fonts (the theme's `@import`); JetBrains Mono added the same way in `hero-co.css` | Inter, Roboto, Arial |
@@ -47,8 +47,8 @@ the three accelerators as `file:` links, plus a reason in the PR for anything el
 ├── nooblyjs-core/                       engineering base (separate repo)
 ├── nooblyjs-accl/                       accelerators monorepo
 │   ├── nooblyjs-accl-infrastructure/    Noobly Cloud: VMs, deploys, endpoints, buckets; phase 8 platform hosting (ESM, mount())
-│   ├── nooblyjs-accel-customers/        customers, consent, marketing comms (CommonJS, mount())
-│   └── nooblyjs-accel-payments/         plans, usage, invoices, cards, dunning (ESM, mount(); new)
+│   ├── nooblyjs-accl-customers/        customers, consent, marketing comms (CommonJS, mount())
+│   └── nooblyjs-accl-payments/         plans, usage, invoices, cards, dunning (ESM, mount(); new)
 └── heroco-coza/                         git repo, this app: NooblyJS Cloud
 ```
 
@@ -57,8 +57,8 @@ the three accelerators as `file:` links, plus a reason in the PR for anything el
 ```json
 "nooblyjs-core": "file:../nooblyjs-core",
 "nooblyjs-accelerator-infrastructure": "file:../nooblyjs-accl/nooblyjs-accl-infrastructure",
-"nooblyjs-accel-customers": "file:../nooblyjs-accl/nooblyjs-accel-customers",
-"nooblyjs-accel-payments": "file:../nooblyjs-accl/nooblyjs-accel-payments"
+"nooblyjs-accl-customers": "file:../nooblyjs-accl/nooblyjs-accl-customers",
+"nooblyjs-accl-payments": "file:../nooblyjs-accl/nooblyjs-accl-payments"
 ```
 
 ## 3. How the three foundations are used
@@ -112,7 +112,7 @@ the registry, 8.4 ingress, `*.nooblyjs.app` and rolling deploys, 8.5 per-instanc
 8.7 Key Value, 8.8 static sites on a CDN. Mount it with `platform: { enabled: true }`. Sandbox isolation stays
 open (`product.md` §11).
 
-### 3.3 nooblyjs-accel-customers (the back office)
+### 3.3 nooblyjs-accl-customers (the back office)
 
 Mounted at `/admin/customers` with `mount(app, eventEmitter, serviceRegistry, { modules: ['customer', 'marketing'],
 basePath: '/admin', containerPrefix: 'cx', tenancy: { enabled: false }, auth: { roleResolver } })`.
@@ -126,12 +126,12 @@ basePath: '/admin', containerPrefix: 'cx', tenancy: { enabled: false }, auth: { 
 | Roles `admin`, `data-steward`, `marketer`, `agent`, `readonly` | Operator staff only; customers never reach these UIs |
 
 Notes: it is CommonJS and mounts its own Express 4 routers; we load it with `import customers from
-'nooblyjs-accel-customers'` and prove it mounts on our Express 5 app in Phase 0. Its mount result is passed to the
+'nooblyjs-accl-customers'` and prove it mounts on our Express 5 app in Phase 0. Its mount result is passed to the
 payments accelerator (`customers: cx`) so invoices and payment emails go through its consent pipeline. With the `file` data provider set
 `marketing.dispatch.concurrency: 1` (its README explains why). Its UIs load Bootstrap and `styles.css`; they are
 operator screens and keep their own look.
 
-### 3.4 nooblyjs-accel-payments (billing)
+### 3.4 nooblyjs-accl-payments (billing)
 
 Mounted with `mount(app, eventEmitter, serviceRegistry, { modules: ['payments', 'billing'], basePath: '/admin',
 containerPrefix: 'pay', provider, customers: cx, currency: 'USD', brand, publicUrl, billingUrl, seller, jobs,

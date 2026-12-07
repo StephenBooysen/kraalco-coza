@@ -1,4 +1,4 @@
-// The link to nooblyjs-accel-customers (roadmap 1.5, stack.md §3.3): every person is a customer found by the identity
+// The link to nooblyjs-accl-customers (roadmap 1.5, stack.md §3.3): every person is a customer found by the identity
 // `nooblyjs-cloud:<personId>`, every workspace is an organisation, the sign-up form's consent goes on the consent
 // ledger, and account emails (verify, welcome, reset, invitation) go out through its transactional send.
 //

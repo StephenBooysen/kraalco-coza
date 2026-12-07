@@ -24,7 +24,7 @@ install() {
 }
 
 install "$ROOT/nooblyjs-core"
-install "$ROOT/nooblyjs-accl/nooblyjs-accel-customers"
-install "$ROOT/nooblyjs-accl/nooblyjs-accel-payments"
+install "$ROOT/nooblyjs-accl/nooblyjs-accl-customers"
+install "$ROOT/nooblyjs-accl/nooblyjs-accl-payments"
 install "$ROOT/nooblyjs-accl/nooblyjs-accl-infrastructure"
 install "$HERE"

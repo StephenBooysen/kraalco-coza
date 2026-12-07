@@ -1,4 +1,4 @@
-// Billing (roadmap 7.4–7.7; stack.md §3.4, D14) on nooblyjs-accel-payments. We keep no money logic of our own: the
+// Billing (roadmap 7.4–7.7; stack.md §3.4, D14) on nooblyjs-accl-payments. We keep no money logic of our own: the
 // accelerator holds the catalogue, the billing accounts, usage, invoices, cards (through the provider's hosted
 // fields), collection and dunning. This file is the hand-off between it and the platform:
 //

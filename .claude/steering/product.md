@@ -70,7 +70,7 @@ From the style guide, plus the platform rules underneath it:
 | **Environment** | Environment variables per service, *Add from .env*, environment groups linked to many services. |
 | **Deploys** | Deploy history per service and per environment: commit, message, trigger (push or manual · person), status, when. Restart, Suspend, Manual deploy. |
 | **Domains** | `<service>.nooblyjs.app` for every public service; one custom domain per service. |
-| **Billing** | Free tier; card on file when exceeding it (captured by the payment provider's hosted fields, never by us); estimated monthly cost per service and per workspace; monthly invoices from metered usage. Built on `nooblyjs-accel-payments`. |
+| **Billing** | Free tier; card on file when exceeding it (captured by the payment provider's hosted fields, never by us); estimated monthly cost per service and per workspace; monthly invoices from metered usage. Built on `nooblyjs-accl-payments`. |
 | **Operator back office** | Customer 360 (profile, organisation, consent, notes, timeline, audit) and transactional email (welcome, verify email, deploy failed, card needed) from the customers accelerator. |
 
 ### Out of scope for v1 (from the UI spec)
@@ -211,8 +211,8 @@ The API is the control, not hidden buttons. Every write and every refusal is aud
 | --- | --- |
 | Sign-in, sessions, API tokens, logging, queues, scheduling, workflow, measuring, caching, notifying, search, files | **nooblyjs-core** services |
 | Fleet hosts in each region, the operations engine (resumable steps), builds, containers on shared hosts, ingress and `*.nooblyjs.app`, rolling deploys, per-instance metrics and logs, Postgres, Key Value, static sites on a CDN, cost catalogue | **nooblyjs-accl-infrastructure** (Noobly Cloud), mounted with `mount()` as the platform's control plane through its in-process `services.platform` API (its roadmap phase 8); not shown to customers |
-| Customer and organisation records behind each sign-up, consent, notes, timeline, audit, transactional email with suppression | **nooblyjs-accel-customers** (customer + marketing modules), used in the operator back office |
-| Billing accounts, plans and prices, metered usage, subscriptions, invoices, card capture, collection and dunning, refunds, ledger | **nooblyjs-accel-payments** (new accelerator, `mount()`), with Stripe and Paystack behind a mock-first provider contract |
+| Customer and organisation records behind each sign-up, consent, notes, timeline, audit, transactional email with suppression | **nooblyjs-accl-customers** (customer + marketing modules), used in the operator back office |
+| Billing accounts, plans and prices, metered usage, subscriptions, invoices, card capture, collection and dunning, refunds, ledger | **nooblyjs-accl-payments** (new accelerator, `mount()`), with Stripe and Paystack behind a mock-first provider contract |
 | Workspaces, projects, environments, service types, metric history and the log viewer, every customer-facing screen | **This repo** (new), built on the four above |
 
 ## 9. Seed story
@@ -239,7 +239,7 @@ recent deploys and log lines from the mock-ups. Every count and total on screen 
 - ~~`[RUNTIME]`~~ **Decided 2026-11-19:** containers on shared hosts, built and run by the infrastructure accelerator's
   phase 8 (specs in `nooblyjs-accl-infrastructure/.claude/specs/`).
 - ~~`[ENTRY]`~~ **Decided 2026-11-19:** every accelerator mounts with `mount(app, eventEmitter, serviceRegistry, options)`.
-- `[BILLING]` Card capture, invoices and dunning come from `nooblyjs-accel-payments` (decided 2026-11-19). The first
+- `[BILLING]` Card capture, invoices and dunning come from `nooblyjs-accl-payments` (decided 2026-11-19). The first
   provider is **Stripe** (decided 2026-11-22, payments O2; Paystack can follow). Plans decided 2026-11-20 (`public/js/shared/catalog.js`): four
   instance types, Starter $0 (the free tier; there is no separate Free plan), Standard $5, Pro $20, Pro Plus $100. The
   price is flat per service per month for 1 to 10 instances. Web services sleep after 15 minutes without requests and

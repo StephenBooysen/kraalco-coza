@@ -42,7 +42,7 @@ import { createBilling, CardRequired } from './platform/billing.js';
 
 const require = createRequire(import.meta.url);
 const { createShell, UI_DIR } = require('nooblyjs-core/src/shell');
-const { context: cxContext } = require('nooblyjs-accel-customers');
+const { context: cxContext } = require('nooblyjs-accl-customers');
 const { version: VERSION } = JSON.parse(await fs.readFile(path.join(ROOT, 'package.json'), 'utf8'));
 
 /**

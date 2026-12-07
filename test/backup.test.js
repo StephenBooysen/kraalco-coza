@@ -14,7 +14,7 @@ import { LOCK_FILE } from '../src/platform/lock.js';
 import { ROOT } from '../src/config.js';
 
 const require = createRequire(import.meta.url);
-const { context: cxContext } = require('nooblyjs-accel-customers');
+const { context: cxContext } = require('nooblyjs-accl-customers');
 const MONGO = process.env.MONGODB_URL ?? null;
 const db = (name) => `hero_test_${name}_${process.pid}`;
 

@@ -48,7 +48,7 @@ handling, rate limits, the payments SAQ A scope.
   | `/js/theme.js` | hero-co | Light or dark before the page draws. |
   | `/js/app.js` and the modules it imports (`/js/**`) | hero-co | The app: router, API, pages. |
   | `/js/pages/billing.js`, `/js/components/card-prompt.js` | hero-co | The Billing page and the *Add a card* prompt. |
-  | `BillingSummary`, `CardForm` (`/admin/payments/…` modules) | nooblyjs-accel-payments | The summary and the card form. |
+  | `BillingSummary`, `CardForm` (`/admin/payments/…` modules) | nooblyjs-accl-payments | The summary and the card form. |
   | `https://js.stripe.com/v3/` | Stripe | The Payment Element (card fields in Stripe's own frames). Only with Stripe. |
 
   The hosted checkout (`/admin/payments/p/…`) has the same policy. Bootstrap's stylesheet and icons are served from

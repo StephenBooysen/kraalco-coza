@@ -11,7 +11,7 @@ import { startApp, tempDir, signUp } from './helpers.js';
 import { ROOT } from '../src/config.js';
 
 const require = createRequire(import.meta.url);
-const { context: cxContext } = require('nooblyjs-accel-customers');
+const { context: cxContext } = require('nooblyjs-accl-customers');
 const cx = () => cxContext.systemContext('test');
 const mongo = (name) => (process.env.MONGODB_URL ? { mongodbDatabase: `hero_test_${name}_${process.pid}` } : {});
 

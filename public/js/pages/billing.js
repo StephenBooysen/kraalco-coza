@@ -1,6 +1,6 @@
 // Billing (roadmap 7.7; product.md §5): what the workspace pays for (its services and their monthly prices), the next
 // invoice as it stands, cards and invoices (with their PDFs), and the details printed on the invoices. The money comes
-// from nooblyjs-accel-payments through /api/v1/workspaces/:ws/billing; the next invoice, cards and invoices are drawn
+// from nooblyjs-accl-payments through /api/v1/workspaces/:ws/billing; the next invoice, cards and invoices are drawn
 // by its BillingSummary component and a card is added with its CardForm (card-prompt.js). Billing is the Owner's.
 import { html, render } from '../html.js';
 import { api } from '../api.js';

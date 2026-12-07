@@ -77,8 +77,8 @@ export async function mountAccelerators({ app, eventEmitter, serviceRegistry, in
   if (missing.length) throw new Error(`The infrastructure host is missing ${missing.join(', ')}; nothing was mounted.`);
 
   const [customersModule, paymentsModule, infrastructureModule] = await Promise.all([
-    import('nooblyjs-accel-customers'),
-    importOptional('nooblyjs-accel-payments'),
+    import('nooblyjs-accl-customers'),
+    importOptional('nooblyjs-accl-payments'),
     import('nooblyjs-accelerator-infrastructure'),
   ]);
   const customers = customersModule.default ?? customersModule;
@@ -144,7 +144,7 @@ export async function mountAccelerators({ app, eventEmitter, serviceRegistry, in
         ...(payClock ? { clock: payClock } : {}),
       });
     } else {
-      pending.push({ name: 'payments', reason: 'Not built yet: nooblyjs-accel-payments roadmap Phase 0.' });
+      pending.push({ name: 'payments', reason: 'Not built yet: nooblyjs-accl-payments roadmap Phase 0.' });
     }
 
     const infrastructure = await infrastructureModule.mount(app, eventEmitter, serviceRegistry, {

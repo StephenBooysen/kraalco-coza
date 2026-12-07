@@ -2,8 +2,8 @@
 # the four packages hero-co is built from, and none of their installed modules, data or secrets.
 *
 !nooblyjs-core
-!nooblyjs-accl/nooblyjs-accel-customers
-!nooblyjs-accl/nooblyjs-accel-payments
+!nooblyjs-accl/nooblyjs-accl-customers
+!nooblyjs-accl/nooblyjs-accl-payments
 !nooblyjs-accl/nooblyjs-accl-infrastructure
 !heroco-coza
 **/node_modules

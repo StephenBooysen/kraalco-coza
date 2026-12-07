@@ -1,11 +1,11 @@
-// Billing (roadmap Phase 7) on nooblyjs-accel-payments with its mock provider and a clock the test moves: the catalogue
+// Billing (roadmap Phase 7) on nooblyjs-accl-payments with its mock provider and a clock the test moves: the catalogue
 // and prices, a billing account per workspace, the free tier, the Billing API (Owner only), the hourly usage hand-off,
 // and the exit check: a month of usage invoices within 5% of the Summary estimates shown at creation; a declined card
 // is retried and the owner emailed each time; after the last attempt paid services are suspended, and they resume
 // when a working card pays; a paid invoice shows on the Billing page.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { createTestClock } from 'nooblyjs-accel-payments';
+import { createTestClock } from 'nooblyjs-accl-payments';
 import { startApp, cookieJar, addTestCard } from './helpers.js';
 import { PLANS, estimate } from '../public/js/shared/catalog.js';
 

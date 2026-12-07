@@ -12,7 +12,7 @@ import { loadConfig, configProblem, productionProblem, ROOT } from '../src/confi
 import { mailProblem, parseFrom } from '../src/platform/mail.js';
 
 const require = createRequire(import.meta.url);
-const { context: cxContext } = require('nooblyjs-accel-customers');
+const { context: cxContext } = require('nooblyjs-accl-customers');
 
 /** What an unset NODE_ENV gives (loadConfig({})), over the test config the helper starts from. */
 const UNSET = { nodeEnv: '', development: false, devSignIn: false, sampleData: false };

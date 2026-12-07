@@ -28,7 +28,7 @@ Ground rules for every phase:
 - Work that belongs in **nooblyjs-core** or an **accelerator** is done there, on that repo's own roadmap, and only
   ticked here when it lands. Those items are marked **[core]**, **[infra n.n]** (`nooblyjs-accl/.claude/steering/
   infrastructure-roadmap.md`, specs in `nooblyjs-accl-infrastructure/.claude/specs/`), **[pay n.n]**
-  (`nooblyjs-accel-payments/.claude/steering/payments-roadmap.md`) or **[cx]**.
+  (`nooblyjs-accl-payments/.claude/steering/payments-roadmap.md`) or **[cx]**.
 
 ## Where we start (2026-11-19)
 
@@ -261,7 +261,7 @@ on its address.*
 
 ## Phase 7 — Billing
 
-Built on `nooblyjs-accel-payments`.
+Built on `nooblyjs-accl-payments`.
 
 - [x] 7.1 **[pay 0–1]** Payments skeleton, accounts, catalogue, payment methods, `CardForm`.
 - [x] 7.2 **[pay 2]** Subscriptions, usage, rating, invoices, tax.

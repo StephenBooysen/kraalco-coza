@@ -3,7 +3,7 @@
 # checkouts, so the build context is the folder that holds all three repositories:
 #
 #   <root>/nooblyjs-core
-#   <root>/nooblyjs-accl/{nooblyjs-accel-customers,nooblyjs-accel-payments,nooblyjs-accl-infrastructure}
+#   <root>/nooblyjs-accl/{nooblyjs-accl-customers,nooblyjs-accl-payments,nooblyjs-accl-infrastructure}
 #   <root>/heroco-coza                               (this file; Dockerfile.dockerignore beside it)
 #
 #   npm run docker:build        (docker build -f Dockerfile -t nooblyjs-cloud ..)
@@ -14,8 +14,8 @@
 FROM node:24-bookworm-slim AS deps
 WORKDIR /src
 COPY nooblyjs-core/ nooblyjs-core/
-COPY nooblyjs-accl/nooblyjs-accel-customers/ nooblyjs-accl/nooblyjs-accel-customers/
-COPY nooblyjs-accl/nooblyjs-accel-payments/ nooblyjs-accl/nooblyjs-accel-payments/
+COPY nooblyjs-accl/nooblyjs-accl-customers/ nooblyjs-accl/nooblyjs-accl-customers/
+COPY nooblyjs-accl/nooblyjs-accl-payments/ nooblyjs-accl/nooblyjs-accl-payments/
 COPY nooblyjs-accl/nooblyjs-accl-infrastructure/ nooblyjs-accl/nooblyjs-accl-infrastructure/
 COPY heroco-coza/package.json heroco-coza/package-lock.json heroco-coza/
 WORKDIR /src/heroco-coza

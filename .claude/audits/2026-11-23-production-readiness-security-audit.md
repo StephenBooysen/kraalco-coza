@@ -401,7 +401,7 @@ means it was traced through the source but not run.
 ### P14 · Critical · The customers accelerator kept every record in memory
 
 - **Where:** `src/platform/accelerators.js` mounted the customers accelerator with no `providers`, and its default
-  data provider is `memory` (nooblyjs-accel-customers `index.js` `resolveCoreServices`).
+  data provider is `memory` (nooblyjs-accl-customers `index.js` `resolveCoreServices`).
 - **What:** customers, organisations, the consent ledger (the sign-up checkbox's evidence), the unsubscribe list,
   communications and templates lived in the process. A restart emptied them. hero-co's people keep a `customerId`,
   so after any restart a password reset, verification or invitation email to an existing person failed with
