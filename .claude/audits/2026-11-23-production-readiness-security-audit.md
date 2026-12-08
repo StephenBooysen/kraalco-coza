@@ -1,4 +1,4 @@
-# Production readiness and security audit: NooblyJS Cloud (hero-co), 2026-11-23
+# Production readiness and security audit: KraalCo, 2026-11-23
 
 ## Verdict
 
@@ -25,14 +25,14 @@ that hold payments and cloud credentials (P3, P5).
 
 ## Scope and method
 
-- **Code:** hero-co (`src/`, `public/`, `app.js`, `Dockerfile`, `.github/workflows/hero-co.yml`), plus the parts of
-  nooblyjs-core and the accelerators that hero-co's security depends on: the CSP, the settings store, the
+- **Code:** KraalCo (`src/`, `public/`, `app.js`, `Dockerfile`, `.github/workflows/hero-co.yml`), plus the parts of
+  nooblyjs-core and the accelerators that KraalCo's security depends on: the CSP, the settings store, the
   infrastructure secrets, the build agent's clone and static-site serving.
 - **Starting point:** `.claude/steering/security-review.md` (roadmap 8.3) and `.claude/steering/production.md`. Their
   fixed items were spot-checked, not repeated. Items still open there are listed at the end.
 - **Live checks:** the app was started with `NODE_ENV=production` and CI's production environment, on a throwaway
   `DATA_DIR` (since deleted), and probed with curl. A second start used `NODE_ENV=prod` to test S1.
-- **Other checks:** `npm audit --omit=dev` on hero-co and the four linked packages; the unit suite (150 pass, 1
+- **Other checks:** `npm audit --omit=dev` on KraalCo and the four linked packages; the unit suite (150 pass, 1
   skipped because it needs MongoDB and Redis).
 - **Not covered:** a penetration test of the customers and payments accelerators' own APIs; the agent on a real cloud
   host; a real GCP or AWS account (the adapters have only been tested against fakes); MongoDB and Redis hardening;
@@ -74,9 +74,9 @@ means it was traced through the source but not run.
   - jsDelivr and unpkg serve every npm package, so any HTML injection can load an attacker's script from them, and
     Tag Manager is a known way around a CSP. So the "no `unsafe-inline`" protection is much weaker than
     `security-review.md` assumes.
-  - hero-co's own pages load no script from any of these. Only Bootstrap's JS (jsDelivr) on the accelerators'
+  - KraalCo's own pages load no script from any of these. Only Bootstrap's JS (jsDelivr) on the accelerators'
     operator pages, and Stripe, are used.
-  - There are 0 `integrity` attributes across hero-co and the accelerators' pages.
+  - There are 0 `integrity` attributes across KraalCo and the accelerators' pages.
 - **Impact:**
   - **Defence in depth:** an injection bug anywhere becomes full script execution on our origin, including the
     Billing page that hosts the card form.
@@ -84,7 +84,7 @@ means it was traced through the source but not run.
     form isn't open to script attacks (6.4.3 / 11.6.1), and an allowlist of all of npm undercuts that.
 - **Evidence (reproduced):** the production response header on `/` was read in full.
 - **Fix:**
-  - Drop `unpkg.com`, `googletagmanager.com` and `google-analytics.com` from `script-src` and `connect-src` for hero-co.
+  - Drop `unpkg.com`, `googletagmanager.com` and `google-analytics.com` from `script-src` and `connect-src` for kraalco.
   - Narrow jsDelivr to the exact paths used (`https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/`), or better, copy
     Bootstrap and Bootstrap Icons into `public/vendor/`.
   - Add `integrity` to any third-party file that stays.
@@ -105,15 +105,15 @@ means it was traced through the source but not run.
 
 ### S4 · Medium · Sign-up can overwrite the password of an existing core login
 
-- **Where:** `src/platform/auth.js:179-184`. If core's `createUser` says the user already exists and there is no hero
+- **Where:** `src/platform/auth.js:179-184`. If core's `createUser` says the user already exists and there is no KraalCo
   person with that email, sign-up calls `core.updateUser(email, { password })`.
 - **What:** the comment assumes the core login was left by a failed sign-up. It could also be a user an operator
   created in core's `/services` portal, or a core admin created after start-up (`ensureCoreAdmins` only runs at
   boot).
 - **Impact:** anyone can set the password of such a login without proving they own the address, and then hold the
-  email in hero-co.
+  email in kraalco.
 - **Evidence:** read in code.
-- **Fix:** only replace a core credential that hero-co itself created for a sign-up that didn't finish: mark it, with
+- **Fix:** only replace a core credential that KraalCo itself created for a sign-up that didn't finish: mark it, with
   a short expiry. Otherwise refuse with "An account with this email exists" and point to password reset.
 
 ### S5 · Medium · Blind SSRF from build hosts through a public Git URL
@@ -193,7 +193,7 @@ means it was traced through the source but not run.
 
 ### S13 · Info · Dependencies
 
-- hero-co's production tree has 3 moderate advisories: `uuid` < 11.1.1, through `passport-azure-ad` (deprecated) and
+- KraalCo's production tree has 3 moderate advisories: `uuid` < 11.1.1, through `passport-azure-ad` (deprecated) and
   `node-jose`. All of them come from nooblyjs-core's dependencies.
 - nooblyjs-core, customers, payments and infrastructure audit clean with their own lockfiles.
 - **Fix:** remove or replace `passport-azure-ad` in core.
@@ -208,7 +208,7 @@ means it was traced through the source but not run.
   - `src/app.js:246` checks `config.emailChannel`, which `loadConfig()` never sets, so the warning always fires and
     nothing else happens.
   - `production.md:50` documents `SMTP_URL`, which nothing reads.
-  - The customers accelerator has an SMTP adapter that needs a host-supplied transport, but hero-co never passes one.
+  - The customers accelerator has an SMTP adapter that needs a host-supplied transport, but KraalCo never passes one.
 - **Impact:** in production no verification, password-reset, invitation, welcome or payment-failure email leaves the
   process. They sit in a 1,000-message in-memory outbox and are lost on restart. People who forget their password are
   locked out, invite-only mode (`AUTH_TYPE=local`) can't work, and suspended customers are never told.
@@ -227,7 +227,7 @@ means it was traced through the source but not run.
   - `app.js:15` passes `seed: !args.has('--seed')`, which is true on every normal start.
   - `src/app.js:250` then seeds whenever the infrastructure folder is empty.
   - The infrastructure accelerator's `seed()` writes sample content unless `host.sampleData === false`
-    (`index.js:384`), and hero-co's host never sets it.
+    (`index.js:384`), and KraalCo's host never sets it.
 - **Impact:** a fresh production install shows "Stevie's GCP and AWS accounts (the mockups)" as *connected* mock
   accounts, six VMs, apps, databases, activity "by Stevie", and a platform tenant `exclusivity-life`. Operators can't
   tell this from real infrastructure, and it shows up in counts and costs.
@@ -262,7 +262,7 @@ means it was traced through the source but not run.
 - **Evidence:** reproduced locally. A production start with `DATA_DIR=.temp/…` still read
   `./.application/settings/settings.enc.json` and logged `[FLAGS] Could not read flag definitions … master secret is
   incorrect`, because the file came from a development run. The image behaviour is read in code, not run.
-- **Fix:** pass `filepath: path.join(config.dataDir, 'settings', 'settings.enc.json')` when hero-co initialises core's
+- **Fix:** pass `filepath: path.join(config.dataDir, 'settings', 'settings.enc.json')` when KraalCo initialises core's
   settings, and add a test that nothing is written outside `DATA_DIR`.
 
 ### P5 · High · Payments and cloud credentials live in local JSON files with no backup procedure
@@ -302,7 +302,7 @@ means it was traced through the source but not run.
 ### P8 · Medium · Observability
 
 - **What's missing:**
-  - an access log for hero-co's own routes (only the service proxy records requests);
+  - an access log for KraalCo's own routes (only the service proxy records requests);
   - a metrics endpoint;
   - error tracking;
   - `unhandledRejection` and `uncaughtException` handlers, so a stray rejection ends the process;
@@ -344,7 +344,7 @@ means it was traced through the source but not run.
 ### P11 · Low · Shutdown has no deadline
 
 - **What:** on SIGTERM, `server.close()` isn't awaited, open event streams keep connections up, and if
-  `hero.shutdown()` hangs the process waits for SIGKILL.
+  `kraalco.shutdown()` hangs the process waits for SIGKILL.
 - **Fix:** end event streams on shutdown, await `close()`, and exit after a deadline of about 20 s.
 
 ### P12 · Low · Sessions last 14 days, with no idle timeout
@@ -363,7 +363,7 @@ means it was traced through the source but not run.
 
 ## Checked and sound (this pass)
 
-- **Session cookie:** `hero.sid` is `HttpOnly; Secure; SameSite=Lax` behind TLS, with a 14-day expiry.
+- **Session cookie:** `kraalco.sid` is `HttpOnly; Secure; SameSite=Lax` behind TLS, with a 14-day expiry.
   `noobly.csrf` is `Secure; SameSite=Lax`.
 - **Development-only routes:** in production (`NODE_ENV=production`), `/dev/login`, `/dev/github` and `/dev/google`
   answer 404 and `X-Dev-Person` is ignored.
@@ -376,7 +376,7 @@ means it was traced through the source but not run.
 - **Rate limiting:** sign-in is limited per email and per IP (the 11th attempt got 429).
 - **OAuth:** GitHub and Google use `state`, and Google requires `email_verified`.
 - **Static sites:** files are served by manifest lookup, so a path can't escape the site.
-- **Secrets at rest:** AES-256-GCM, with `HERO_SECRET_KEY` required in production.
+- **Secrets at rest:** AES-256-GCM, with `KRAALCO_SECRET_KEY` required in production.
 - **Tenant isolation, the proxy sandbox, webhook signatures, trigger keys and container limits:** as described in
   `security-review.md`. They were spot-checked, and their tests pass.
 - **Telemetry:** history has a retention period.
@@ -403,10 +403,10 @@ means it was traced through the source but not run.
 - **Where:** `src/platform/accelerators.js` mounted the customers accelerator with no `providers`, and its default
   data provider is `memory` (nooblyjs-accl-customers `index.js` `resolveCoreServices`).
 - **What:** customers, organisations, the consent ledger (the sign-up checkbox's evidence), the unsubscribe list,
-  communications and templates lived in the process. A restart emptied them. hero-co's people keep a `customerId`,
+  communications and templates lived in the process. A restart emptied them. KraalCo's people keep a `customerId`,
   so after any restart a password reset, verification or invitation email to an existing person failed with
   `customer … not found`, and only a warning was logged.
 - **Evidence (reproduced):** sign up, restart on the same `DATA_DIR`, ask for a password reset: no email, and
-  `[hero-co] email cloud-password-reset failed: customer 963b5c5d-… not found`.
-- **Fixed** with roadmap 8.7.8: the customers and payments accelerators keep their records with hero-co's (MongoDB, or
+  `[kraalco] email cloud-password-reset failed: customer 963b5c5d-… not found`.
+- **Fixed** with roadmap 8.7.8: the customers and payments accelerators keep their records with KraalCo's (MongoDB, or
   files under `DATA_DIR`), and a person whose customer is missing is linked again before the email is sent.

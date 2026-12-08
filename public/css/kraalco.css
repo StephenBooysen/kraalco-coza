@@ -1,5 +1,5 @@
 /*
- * NooblyJS Cloud: what the NooblyJS theme (styles.css, a verbatim copy of nooblyjs/styling/styles.css) does not have.
+ * KraalCo: what the NooblyJS theme (styles.css, a verbatim copy of nooblyjs/styling/styles.css) does not have.
  * Theme tokens only, never a hex value in a rule (stack.md §5). The style guide's --nj-* names map onto the theme's
  * tokens below, so markup written against the guide works unchanged.
  * Never: gradients, emoji, coloured left borders on cards, pure white page ground, Inter/Roboto/Arial, saturated fills

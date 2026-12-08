@@ -1,5 +1,5 @@
 // Google sign-in (AUTH_TYPE=google): Google is the only way in. Core's sign-in page asks sso-config and goes straight
-// to Google; the callback (the redirect URI registered with Google) makes a hero-co session and, the first time, the
+// to Google; the callback (the redirect URI registered with Google) makes a KraalCo session and, the first time, the
 // person and their workspace. Email sign-up and GitHub sign-in are off; the password form stays for operators
 // (?local=1). Runs against the mock Google at /dev/google, which passport-google-oauth20 talks to as it would to Google.
 import { test, before, after } from 'node:test';

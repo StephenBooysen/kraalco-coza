@@ -1,4 +1,4 @@
-// No takeover through sign-up (roadmap 8.7.9, S4): a sign-up never replaces a core credential that hero-co did not
+// No takeover through sign-up (roadmap 8.7.9, S4): a sign-up never replaces a core credential that KraalCo did not
 // make (an operator's, or one left by a failed sign-up). Someone who knows the password can still claim it.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';

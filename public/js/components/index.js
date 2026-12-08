@@ -1,4 +1,4 @@
-// The .nj- components every screen uses (hero-co.css). Each returns safe HTML from html``.
+// The .nj- components every screen uses (kraalco.css). Each returns safe HTML from html``.
 // Numbers always come with units and limits (product.md §3.2); statuses are words as well as colours.
 import { html } from '../html.js';
 

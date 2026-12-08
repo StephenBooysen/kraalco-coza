@@ -1,6 +1,6 @@
 // Secrets at rest (product.md §3.7, roadmap 2.6): environment variable values and GitHub tokens are encrypted with
 // AES-256-GCM before they reach the dataService, and never leave the server in an API answer except through an audited
-// reveal. The key comes from HERO_SECRET_KEY (required in production); in development a random key is kept in
+// reveal. The key comes from KRAALCO_SECRET_KEY (required in production); in development a random key is kept in
 // <DATA_DIR>/secrets/dev-key.txt so restarts can still read what was written.
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -14,7 +14,7 @@ export const MASK = '••••••';
  */
 export async function createSecrets({ dataDir, keyMaterial, production = false }) {
   if (!keyMaterial) {
-    if (production) throw new Error('HERO_SECRET_KEY is required in production: environment variables and GitHub tokens are encrypted with it.');
+    if (production) throw new Error('KRAALCO_SECRET_KEY is required in production: environment variables and GitHub tokens are encrypted with it.');
     const file = path.join(dataDir, 'secrets', 'dev-key.txt');
     keyMaterial = (await fs.readFile(file, 'utf8').catch(() => '')).trim();
     if (!keyMaterial) {

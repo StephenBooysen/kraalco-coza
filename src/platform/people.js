@@ -1,6 +1,6 @@
 // How a person record becomes the person every part of the app sees, and the development people.
 //
-// Customers belong to workspaces (product.md §7: one role per member, Owner or Member). Operators are NooblyJS staff:
+// Customers belong to workspaces (product.md §7: one role per member, Owner or Member). Operators are KraalCo staff:
 // `operator` is their back-office role, mapped onto the infrastructure accelerator's access roles and the customers
 // accelerator's roles below. Operators are never created by sign-up: `node app.js --operator <email> <role>` grants it.
 

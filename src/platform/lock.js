@@ -2,7 +2,7 @@
 // replica, `docker run` twice) would both run the cron scheduler, the Workflow queue, billing's hand-off and the
 // infrastructure operations, and both read-modify-write the same JSON files.
 //
-// The lock is DATA_DIR/hero-co.lock, created with O_EXCL and touched every heartbeatMs while the process runs. A lock
+// The lock is DATA_DIR/kraalco.lock, created with O_EXCL and touched every heartbeatMs while the process runs. A lock
 // is free when it is missing, when its process is gone (same host), or when nobody has touched it for staleMs (a
 // container killed without stopping, on another host). A process that finds its lock no longer its own (it was paused
 // past staleMs and another took over) is told through onLost, and app.js stops it.
@@ -11,7 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-export const LOCK_FILE = 'hero-co.lock';
+export const LOCK_FILE = 'kraalco.lock';
 /** The tokens of the locks this process holds (a second createApp in one process is a second copy too). */
 const HELD = new Set();
 
@@ -98,10 +98,10 @@ export async function lockDataDir(dataDir, { staleMs = 60_000, heartbeatMs = 10_
       continue;
     }
     if (Date.now() >= deadline) {
-      throw new Error(`Another NooblyJS Cloud is using ${dataDir} (${describe(holder)}). Run one process per DATA_DIR: stop it first (deploy by stop-then-start). If it is gone for good, delete ${file}.`);
+      throw new Error(`Another KraalCo is using ${dataDir} (${describe(holder)}). Run one process per DATA_DIR: stop it first (deploy by stop-then-start). If it is gone for good, delete ${file}.`);
     }
     if (!warned) {
-      log.warn?.(`[hero-co] ${dataDir} is in use by ${describe(holder)}: waiting up to ${Math.round((deadline - Date.now()) / 1000)} s for it to stop.`);
+      log.warn?.(`[kraalco] ${dataDir} is in use by ${describe(holder)}: waiting up to ${Math.round((deadline - Date.now()) / 1000)} s for it to stop.`);
       warned = true;
     }
     await new Promise((resolve) => setTimeout(resolve, Math.min(heartbeatMs, 1000, Math.max(deadline - Date.now(), 10))));
@@ -122,7 +122,7 @@ export async function lockDataDir(dataDir, { staleMs = 60_000, heartbeatMs = 10_
       const now = new Date();
       await fs.utimes(file, now, now);
     } catch (err) {
-      log.warn?.(`[hero-co] could not touch ${file}: ${err.message}`);
+      log.warn?.(`[kraalco] could not touch ${file}: ${err.message}`);
     }
   }, heartbeatMs);
   beat.unref();

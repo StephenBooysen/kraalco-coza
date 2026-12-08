@@ -107,11 +107,11 @@ test('infrastructure events reach the shared EventEmitter (mount() mirrors them)
   emitter.on('infrastructure.account.connected', listener);
   const res = await t.post('/infrastructure/api/v1/accounts', {
     as: 'ops-platform',
-    body: { cloud: 'gcp', name: 'hero-dev', projectId: 'hero-dev-1', defaultRegion: 'europe-west2', credentials: JSON.stringify({ type: 'service_account', project_id: 'hero-dev', private_key: '-----BEGIN PRIVATE KEY-----\nMIIE\n-----END PRIVATE KEY-----\n' }) },
+    body: { cloud: 'gcp', name: 'kraalco-dev', projectId: 'kraalco-dev-1', defaultRegion: 'europe-west2', credentials: JSON.stringify({ type: 'service_account', project_id: 'kraalco-dev', private_key: '-----BEGIN PRIVATE KEY-----\nMIIE\n-----END PRIVATE KEY-----\n' }) },
   });
   assert.equal(res.status, 202);
   await mounted.infrastructure.idle();
   emitter.off('infrastructure.account.connected', listener);
   assert.equal(seen.length, 1);
-  assert.equal(seen[0].name, 'hero-dev');
+  assert.equal(seen[0].name, 'kraalco-dev');
 });

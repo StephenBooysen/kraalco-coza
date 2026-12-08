@@ -97,7 +97,7 @@ export function createLogStore({ filing = null, retentionDays = async () => 7, n
           if (Date.parse(l.at) < (before ?? Infinity)) out.push({ ...l, service: svc });
         }
       } catch (err) {
-        log.warn?.(`[hero-co] could not read ${name}: ${err.message}`);
+        log.warn?.(`[kraalco] could not read ${name}: ${err.message}`);
       }
     }
     return out;
@@ -166,7 +166,7 @@ export function createLogStore({ filing = null, retentionDays = async () => 7, n
           await filing.create(`${dirOf(s.ws, s.svc)}/${name}`, `${lines.map((l) => JSON.stringify(l)).join('\n')}\n`);
         } catch (err) {
           s.pending.unshift(...lines);
-          log.warn?.(`[hero-co] could not save logs for ${s.ws}/${s.svc}: ${err.message}`);
+          log.warn?.(`[kraalco] could not save logs for ${s.ws}/${s.svc}: ${err.message}`);
         }
       }
     },

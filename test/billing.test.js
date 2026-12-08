@@ -187,7 +187,7 @@ test('Phase 7 exit check: a month of usage invoices within 5% of the Summary est
   assert.match(hosted.text, new RegExp(inv.number));
   assert.match(hosted.text, /Payment received/, 'the hosted page of a paid invoice is its receipt');
   // The receipt went to the owner.
-  assert.ok(t.outbox().some((m) => m.to === 'stevie@exclusivity.life' && m.subject === `Receipt for NooblyJS Cloud invoice ${inv.number}`));
+  assert.ok(t.outbox().some((m) => m.to === 'stevie@exclusivity.life' && m.subject === `Receipt for KraalCo invoice ${inv.number}`));
 });
 
 test('Phase 7 exit check: a declined card is retried and the owner is emailed each time; then paid services are suspended, and resume when a working card pays', async () => {
@@ -201,7 +201,7 @@ test('Phase 7 exit check: a declined card is retried and the owner is emailed ea
   const start = clock.now();
   const inv = await t.pay.billing.createInvoice({ accountId: account.id, lines: [{ description: 'Standard instance: one month', amount: 500 }] });
   assert.equal(inv.status, 'open');
-  const failures = () => t.outbox().filter((m) => m.to === 'amara@example.dev' && m.subject === `Payment failed for NooblyJS Cloud invoice ${inv.number}`);
+  const failures = () => t.outbox().filter((m) => m.to === 'amara@example.dev' && m.subject === `Payment failed for KraalCo invoice ${inv.number}`);
   assert.equal(failures().length, 1, 'the first attempt');
 
   // The Billing page warns before anything is suspended.

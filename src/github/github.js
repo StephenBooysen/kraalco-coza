@@ -40,7 +40,7 @@ export function createGithub({ records, secrets, config, fetchImpl = fetch }) {
     const res = await fetchImpl(`${apiBase}${path}`, {
       method,
       headers: {
-        Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'User-Agent': 'nooblyjs-cloud', 'X-GitHub-Api-Version': '2022-11-28',
+        Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'User-Agent': 'kraalco', 'X-GitHub-Api-Version': '2022-11-28',
         ...(body ? { 'Content-Type': 'application/json' } : {}),
       },
       ...(body ? { body: JSON.stringify(body) } : {}),

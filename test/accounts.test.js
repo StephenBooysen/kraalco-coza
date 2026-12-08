@@ -44,7 +44,7 @@ test('sign up with email: a person, a workspace named after the team with Defaul
   const res = await signUp(jar, ada);
   assert.equal(res.status, 201);
   assert.equal(res.json.redirect, '/w/analytical-engines');
-  assert.ok(jar.get('hero.sid'), 'signed in straight away');
+  assert.ok(jar.get('kraalco.sid'), 'signed in straight away');
 
   const me = (await t.get('/api/v1/me', { jar })).json;
   assert.equal(me.email, 'ada@engines.dev', 'emails are stored lower case');
@@ -67,7 +67,7 @@ test('sign up with email: a person, a workspace named after the team with Defaul
   assert.equal(verified.json.redirect, '/w/analytical-engines');
   assert.equal((await t.get('/api/v1/me', { jar })).json.emailVerified, true);
   assert.equal((await auth(jar, 'verify-email', { token: link.searchParams.get('token') })).status, 400, 'single use');
-  assert.ok(t.outbox().some((m) => m.to === 'ada@engines.dev' && m.subject === 'Welcome to NooblyJS Cloud'), 'welcome after verifying');
+  assert.ok(t.outbox().some((m) => m.to === 'ada@engines.dev' && m.subject === 'Welcome to KraalCo'), 'welcome after verifying');
 });
 
 test('one account per email; the same team name gets its own workspace id', async () => {
@@ -105,7 +105,7 @@ test('forgot and reset password: no account enumeration, single-use link, other 
   const elsewhere = cookieJar();
   await signIn(elsewhere, { email: 'ada@engines.dev', password: ada.password });
   assert.equal((await auth(cookieJar(), 'forgot-password', { email: 'ada@engines.dev' })).status, 202);
-  const link = await t.linkFor('ada@engines.dev', /Reset your NooblyJS Cloud password/);
+  const link = await t.linkFor('ada@engines.dev', /Reset your KraalCo password/);
   assert.equal(link.pathname, '/reset-password');
   const token = link.searchParams.get('token');
 
@@ -172,7 +172,7 @@ test('sign up with GitHub (passport-github2 against the mock): verified email, o
   assert.equal(me.githubLogin, 'octo-dev');
   assert.equal(me.emailVerified, true, 'GitHub verified the address');
   assert.deepEqual(me.workspaces, [{ id: 'octo-developer', name: 'Octo Developer', role: 'Owner' }]);
-  assert.ok(t.outbox().some((m) => m.to === 'octo@github-mock.dev' && m.subject === 'Welcome to NooblyJS Cloud'));
+  assert.ok(t.outbox().some((m) => m.to === 'octo@github-mock.dev' && m.subject === 'Welcome to KraalCo'));
   const person = await t.accounts.findPersonByEmail('octo@github-mock.dev');
   assert.ok(person.customerId, 'linked to a customer');
 

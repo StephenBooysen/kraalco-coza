@@ -91,7 +91,7 @@ test('a service cannot set headers that act on our whole origin', async () => {
   const theirs = {
     'clear-site-data': '"cookies", "storage"', 'strict-transport-security': 'max-age=0', nel: '{"report_to":"x","max_age":86400}',
     'report-to': '{"group":"x","max_age":86400,"endpoints":[{"url":"https://evil.example/r"}]}', 'reporting-endpoints': 'x="https://evil.example/r"',
-    'alt-svc': 'h2="evil.example:443"', 'service-worker-allowed': '/', 'set-cookie': 'hero.sid=planted; Path=/', 'x-their-own': 'kept',
+    'alt-svc': 'h2="evil.example:443"', 'service-worker-allowed': '/', 'set-cookie': 'kraalco.sid=planted; Path=/', 'x-their-own': 'kept',
   };
   await container('exclusivity-life', 'headers', (req, res) => { res.writeHead(200, { 'content-type': 'text/plain', ...theirs }); res.end('hi'); }, async () => {
     const res = await fetch(`${t.base}/exclusivity-life/headers/`);

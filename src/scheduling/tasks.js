@@ -90,7 +90,7 @@ export function createTasks({ records, platform, eventEmitter, realtime, telemet
   let chain = Promise.resolve();
   const serial = (fn) => {
     const p = chain.then(fn);
-    chain = p.catch((err) => log.warn?.(`[hero-co] tasks: ${err.message}`));
+    chain = p.catch((err) => log.warn?.(`[kraalco] tasks: ${err.message}`));
     return p;
   };
 
@@ -216,7 +216,7 @@ export function createTasks({ records, platform, eventEmitter, realtime, telemet
 
   let timer = null;
   if (timers) {
-    timer = setInterval(() => tick().catch((err) => log.warn?.(`[hero-co] tasks tick: ${err.message}`)), TICK_MS);
+    timer = setInterval(() => tick().catch((err) => log.warn?.(`[kraalco] tasks tick: ${err.message}`)), TICK_MS);
     timer.unref?.();
   }
 

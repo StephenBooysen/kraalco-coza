@@ -91,12 +91,12 @@ export function signUpPage({ me, config, url, serviceTypes }) {
     ['terminal', 'Read live logs', 'Stream, search and filter by level.'],
   ];
   return {
-    title: 'NooblyJS Cloud: from a GitHub repo to a live service',
+    title: 'KraalCo: from a GitHub repo to a live service',
     content: html`<div class="nj-signup">
       <section class="nj-signup-hero">
         <p class="nj-eyebrow">Runs on NooblyJS Engineering</p>
         <h1 class="nj-hero-title">From a GitHub repo to a live service, without the ops work.</h1>
-        <p class="nj-lead">Connect your repository, pick what you are running and NooblyJS Cloud builds it, deploys it on every push, and shows you exactly what each service is using.</p>
+        <p class="nj-lead">Connect your repository, pick what you are running and KraalCo builds it, deploys it on every push, and shows you exactly what each service is using.</p>
         <p class="nj-eyebrow mt-5" id="product">What you can launch</p>
         <ul class="nj-chips">${serviceTypes.map((t) => html`<li class="chip">${t.name}</li>`)}</ul>
         <ul class="nj-features">${features.map(([icon, name, text]) => html`<li class="nj-feature">
@@ -129,7 +129,7 @@ export function signUpPage({ me, config, url, serviceTypes }) {
 
 export function forgotPasswordPage() {
   return {
-    title: 'Forgot password · NooblyJS Cloud',
+    title: 'Forgot password · KraalCo',
     content: html`<div class="nj-auth">${card('Reset your password', 'Enter the email you signed up with. We will send you a link to choose a new password.', html`
       <form novalidate data-form="forgot">
         ${alertSlot()}
@@ -157,7 +157,7 @@ export function forgotPasswordPage() {
 export function resetPasswordPage({ url, config }) {
   const token = url.searchParams.get('token') ?? '';
   return {
-    title: 'Choose a new password · NooblyJS Cloud',
+    title: 'Choose a new password · KraalCo',
     content: html`<div class="nj-auth">${card('Choose a new password', 'Every other device signed in to your account will be signed out.', html`
       <form novalidate data-form="reset">
         ${alertSlot()}
@@ -177,7 +177,7 @@ export function resetPasswordPage({ url, config }) {
 export function verifyEmailPage({ url }) {
   const token = url.searchParams.get('token') ?? '';
   return {
-    title: 'Verify email · NooblyJS Cloud',
+    title: 'Verify email · KraalCo',
     content: html`<div class="nj-auth" data-verify>${card('Verifying your email…', '', '')}</div>`,
     async mount(root) {
       const box = root.querySelector('[data-verify]');
@@ -199,13 +199,13 @@ export function invitePage({ url, me, config }) {
   // Opened without its link (core's "Redeem Invitation", say): an invitation is the link in its email.
   if (!token) {
     return {
-      title: 'Invitation · NooblyJS Cloud',
+      title: 'Invitation · KraalCo',
       content: html`<div class="nj-auth">${card('Open the link in your invitation', 'An invitation to a workspace comes by email. Open the link in it to join, and to make your account if you have none.', html`
         <a class="btn btn-secondary w-100" href="${LOGIN_PAGE}">Sign in</a>`)}</div>`,
     };
   }
   return {
-    title: 'Invitation · NooblyJS Cloud',
+    title: 'Invitation · KraalCo',
     content: html`<div class="nj-auth" data-invite>${card('Opening your invitation…', '', '')}</div>`,
     async mount(root) {
       const box = root.querySelector('[data-invite]');

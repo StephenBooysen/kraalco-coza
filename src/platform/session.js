@@ -3,7 +3,7 @@
 // The session also carries `authToken`, core's own session token (set at sign-in exactly as core's login route does),
 // so nooblyjs-core's /services gate recognises the same sign-in.
 //
-// A sign-in is an express-session (cookie `hero.sid`, store from nooblyjs-core's createSessionStore: memory, or Redis
+// A sign-in is an express-session (cookie `kraalco.sid`, store from nooblyjs-core's createSessionStore: memory, or Redis
 // when REDIS_URL / SESSION_REDIS_URL is set) holding the person's id and their session epoch. Changing or resetting a
 // password bumps the epoch, which signs out every other session. Outside production the X-Dev-Person header (tests,
 // curl) and the /dev/login picker can sign in as any person; neither exists in production.
@@ -20,11 +20,11 @@ const require = createRequire(import.meta.url);
 const { createSessionStore } = require('nooblyjs-core/src/shared/utils/sessionStore.js');
 
 export const PERSON_HEADER = 'x-dev-person';
-export const SESSION_COOKIE = 'hero.sid';
+export const SESSION_COOKIE = 'kraalco.sid';
 export const CSRF_COOKIE = 'noobly.csrf';
 const READS = new Set(['GET', 'HEAD', 'OPTIONS']);
 const SESSION_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
-const DEV_SECRET = 'nooblyjs-cloud-development-session-secret';
+const DEV_SECRET = 'kraalco-development-session-secret';
 
 export function readCookies(req) {
   const out = {};
@@ -243,9 +243,9 @@ export function createSession({ accounts, config, log }) {
         }
         res.type('html').send(`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign in · NooblyJS Cloud (development)</title>
+<title>Sign in · KraalCo (development)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/hero-co.css"></head>
+<link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/kraalco.css"></head>
 <body class="nj-dev-login"><main class="nj-card nj-dev-card">
 <p class="nj-eyebrow">Development sign-in</p><h1>Sign in as</h1>
 <p class="lead">Anyone can be anyone here. This page does not exist in production: <a href="${LOGIN_PAGE}">use the real sign-in</a>.</p>

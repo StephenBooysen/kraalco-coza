@@ -57,7 +57,7 @@ export function workspaceLayout({ me, workspace, routeName, content }) {
   const currentKey = NAV_FOR[routeName] ?? routeName;
   return html`<div class="nj-app">
     <header class="nj-topbar">
-      <a class="nj-brand" href="/w/${workspace.id}">NooblyJS Cloud</a>
+      <a class="nj-brand" href="/w/${workspace.id}">KraalCo</a>
       ${switcher(me, workspace)}
       <span class="nj-topbar-spacer"></span>
       <span class="nj-meta d-none d-sm-inline">${me.name}</span>
@@ -80,7 +80,7 @@ export function publicLayout({ me, content }) {
   const home = me ? (me.operator ? '/admin' : `/w/${me.workspaces[0]?.id ?? ''}`) : null;
   return html`<div class="nj-public">
     <header class="nj-public-bar">
-      <a class="nj-brand" href="/">NooblyJS Cloud</a>
+      <a class="nj-brand" href="/">KraalCo</a>
       <span class="nj-topbar-spacer"></span>
       <a href="/#product">Product</a><a href="/#docs">Docs</a><a href="/#pricing">Pricing</a>
       ${home ? html`<a class="btn btn-primary btn-sm" href="${home}">Open dashboard</a>` : html`<a class="btn btn-secondary btn-sm" href="${LOGIN_PAGE}">Sign in</a>`}

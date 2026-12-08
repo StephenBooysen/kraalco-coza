@@ -35,7 +35,7 @@ meters and log viewer. Do these again when a screen changes much.
 - **Who gets it:** dark when the device is set to dark, light otherwise; *Settings → Appearance* (System / Light /
   Dark) overrides it for that browser and is remembered. `public/js/theme.js`, a classic script in `<head>`, sets
   `data-bs-theme` before the page draws, so it never flashes.
-- **The palette** (`public/css/hero-co.css`, `:root[data-bs-theme="dark"]`): the theme has no dark values, so each of
+- **The palette** (`public/css/kraalco.css`, `:root[data-bs-theme="dark"]`): the theme has no dark values, so each of
   its colour tokens gets one there. Warm brown-black grounds and cream text, not a cold console; persimmon stays the
   fill behind white text, a lighter persimmon is used for links and accents on dark.
 - **The log viewer** keeps its own tokens (`--nj-log-*`) and is dark in both modes, a shade darker than the page in

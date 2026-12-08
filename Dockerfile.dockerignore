@@ -1,11 +1,11 @@
-# The build context is the folder holding nooblyjs-core, nooblyjs-accl and heroco-coza (see Dockerfile). Send only
-# the four packages hero-co is built from, and none of their installed modules, data or secrets.
+# The build context is the folder holding nooblyjs-core, nooblyjs-accl and kraalco-coza (see Dockerfile). Send only
+# the four packages KraalCo is built from, and none of their installed modules, data or secrets.
 *
 !nooblyjs-core
 !nooblyjs-accl/nooblyjs-accl-customers
 !nooblyjs-accl/nooblyjs-accl-payments
 !nooblyjs-accl/nooblyjs-accl-infrastructure
-!heroco-coza
+!kraalco-coza
 **/node_modules
 **/.git
 **/.github
@@ -19,4 +19,4 @@
 **/playwright-report
 nooblyjs-core/tests
 nooblyjs-core/examples
-heroco-coza/test
+kraalco-coza/test

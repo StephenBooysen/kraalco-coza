@@ -1,12 +1,12 @@
-# NooblyJS Cloud — Style Guide & Product Specification
+# KraalCo — Style Guide & Product Specification
 
 Nov 19, 2026 · @Stephen Booysen
 
 ## 1. Overview and how to use this
 
-NooblyJS Cloud is a self-service hosting platform, like Heroku or Render, that runs on NooblyJS engineering. A customer signs up, connects GitHub, launches a service from a repo, and then watches each service's resource use and logs.
+KraalCo is a self-service hosting platform, like Heroku or Render, that runs on NooblyJS engineering. A customer signs up, connects GitHub, launches a service from a repo, and then watches each service's resource use and logs.
 
-**For Claude Code:** export this doc as Markdown and save it in the repo as `docs/SPEC.md`. Add one line to `CLAUDE.md`: "Follow docs/SPEC.md for all UI and product decisions." Section 2 is the style source of truth. Sections 5 to 8 say what to build and in what order. The Design canvas *NooblyJS Cloud* holds the reference mock-ups for the five screens.
+**For Claude Code:** export this doc as Markdown and save it in the repo as `docs/SPEC.md`. Add one line to `CLAUDE.md`: "Follow docs/SPEC.md for all UI and product decisions." Section 2 is the style source of truth. Sections 5 to 8 say what to build and in what order. The Design canvas *KraalCo* holds the reference mock-ups for the five screens.
 
 ### Scope for v1
 

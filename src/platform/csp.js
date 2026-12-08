@@ -2,13 +2,13 @@
 // (every npm package) and Google Tag Manager in script-src, so an HTML injection anywhere could run any script on our
 // origin. This one names each third-party file instead, and only where a page loads it:
 //
-//   strict     hero-co's own pages (Billing among them), the hosted checkout, the marketing preference pages, the
+//   strict     KraalCo's own pages (Billing among them), the hosted checkout, the marketing preference pages, the
 //              infrastructure accelerator and core's frame: scripts from this origin only (and Stripe's, when Stripe
 //              takes the cards).
 //   operator   nooblyjs-core's pages under /services (its sign-in page among them) and the customers accelerator's
 //              screens under /admin: also the exact third-party files they load (THIRD_PARTY), never a whole host.
 //
-// hero-co's own page loads Bootstrap from public/vendor/. The files left in THIRD_PARTY are core's and the
+// KraalCo's own page loads Bootstrap from public/vendor/. The files left in THIRD_PARTY are core's and the
 // accelerators' views; the follow-up is theirs (roadmap 8.7.6, [core] [accl]).
 import helmet from 'helmet';
 import { CX_PUBLIC } from './accelerators.js';

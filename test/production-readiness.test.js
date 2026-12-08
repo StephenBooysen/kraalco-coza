@@ -22,11 +22,11 @@ const PRODUCTION_ENV = {
   NODE_ENV: 'production',
   PUBLIC_URL: 'https://cloud.example',
   SESSION_SECRET: 'session-0123456789abcdef',
-  HERO_SECRET_KEY: 'hero-0123456789abcdef',
+  KRAALCO_SECRET_KEY: 'hero-0123456789abcdef',
   INFRA_SECRET_KEY: 'infra-0123456789abcdef',
   SETTINGS_SECRET: 'settings-0123456789abcdef',
   SMTP_URL: 'smtps://mailer:pw@smtp.example:465',
-  EMAIL_FROM: 'NooblyJS Cloud <no-reply@cloud.example>',
+  EMAIL_FROM: 'KraalCo <no-reply@cloud.example>',
   INFRA_PROVIDERS: 'gcp',
 };
 
@@ -103,12 +103,12 @@ test('8.7.4: production needs its own key for each store of secrets, email, and 
   assert.equal(productionProblem(ok), null);
   assert.equal(productionProblem(loadConfig({ NODE_ENV: 'development' })), null, 'only production is checked');
 
-  for (const key of ['SESSION_SECRET', 'HERO_SECRET_KEY', 'INFRA_SECRET_KEY', 'SETTINGS_SECRET']) {
+  for (const key of ['SESSION_SECRET', 'KRAALCO_SECRET_KEY', 'INFRA_SECRET_KEY', 'SETTINGS_SECRET']) {
     assert.match(productionProblem(loadConfig({ ...PRODUCTION_ENV, [key]: '' })), new RegExp(`Production needs ${key}`), key);
   }
   // No fallback to SESSION_SECRET: a shared key is refused.
   assert.match(productionProblem(loadConfig({ ...PRODUCTION_ENV, INFRA_SECRET_KEY: PRODUCTION_ENV.SESSION_SECRET })), /must all differ/);
-  assert.match(productionProblem(loadConfig({ ...PRODUCTION_ENV, SETTINGS_SECRET: PRODUCTION_ENV.HERO_SECRET_KEY })), /must all differ/);
+  assert.match(productionProblem(loadConfig({ ...PRODUCTION_ENV, SETTINGS_SECRET: PRODUCTION_ENV.KRAALCO_SECRET_KEY })), /must all differ/);
 
   // The mock cloud is INFRA_PROVIDERS' default; production takes it only on purpose.
   assert.match(productionProblem(loadConfig({ ...PRODUCTION_ENV, INFRA_PROVIDERS: '' })), /mock cloud/);
@@ -133,8 +133,8 @@ test('8.7.1: SMTP_URL and EMAIL_FROM are checked, and the sender is parsed', () 
   assert.match(mailProblem({ smtpUrl: 'http://smtp.example', emailFrom: 'a@b.c' }), /smtps:\/\/ or smtp:\/\//);
   assert.match(mailProblem({ smtpUrl: 'smtp://smtp.example:587' }), /EMAIL_FROM is required/);
   assert.match(mailProblem({ smtpUrl: 'smtp://smtp.example:587', emailFrom: 'nobody' }), /not an email address/);
-  assert.deepEqual(parseFrom('NooblyJS Cloud <no-reply@cloud.example>'), { name: 'NooblyJS Cloud', address: 'no-reply@cloud.example' });
-  assert.deepEqual(parseFrom('"NooblyJS Cloud" <no-reply@cloud.example>'), { name: 'NooblyJS Cloud', address: 'no-reply@cloud.example' });
+  assert.deepEqual(parseFrom('KraalCo <no-reply@cloud.example>'), { name: 'KraalCo', address: 'no-reply@cloud.example' });
+  assert.deepEqual(parseFrom('"KraalCo" <no-reply@cloud.example>'), { name: 'KraalCo', address: 'no-reply@cloud.example' });
   assert.deepEqual(parseFrom('no-reply@cloud.example'), { address: 'no-reply@cloud.example' });
   assert.equal(parseFrom('<script>'), null);
 });
@@ -142,7 +142,7 @@ test('8.7.1: SMTP_URL and EMAIL_FROM are checked, and the sender is parsed', () 
 test('8.7.1: account emails leave through the SMTP transport, from EMAIL_FROM', async () => {
   const sent = [];
   const mailTransport = { sendMail: async (m) => { sent.push(m); return { messageId: `<m${sent.length}@smtp.example>` }; } };
-  const t = await startApp({ cards: false, mailTransport, config: { emailFrom: 'NooblyJS Cloud <no-reply@cloud.example>' } });
+  const t = await startApp({ cards: false, mailTransport, config: { emailFrom: 'KraalCo <no-reply@cloud.example>' } });
   try {
     const res = await t.post('/api/v1/auth/forgot-password', { body: { email: 'stevie@exclusivity.life' }, headers: { origin: t.base } });
     assert.equal(res.status, 202, res.text);
@@ -150,7 +150,7 @@ test('8.7.1: account emails leave through the SMTP transport, from EMAIL_FROM', 
     for (let i = 0; i < 50 && !sent.length; i++) await new Promise((r) => setTimeout(r, 20));
     assert.equal(sent.length, 1, 'one email through the transport');
     assert.equal(sent[0].to, 'stevie@exclusivity.life');
-    assert.equal(sent[0].from, '"NooblyJS Cloud" <no-reply@cloud.example>');
+    assert.equal(sent[0].from, '"KraalCo" <no-reply@cloud.example>');
     assert.match(sent[0].subject, /reset/i);
     assert.match(sent[0].text, /https?:\/\//, 'the reset link');
   } finally {

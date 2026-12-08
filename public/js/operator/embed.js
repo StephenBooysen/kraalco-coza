@@ -19,7 +19,7 @@ function embeddedPage() {
   return {
     render(view, { ctx }) {
       const { src, screens: all = [] } = screens.get(ctx.app.name);
-      view.innerHTML = String(html`<h1 class="visually-hidden">${ctx.app.label}</h1><iframe class="hero-embed" src="${src}${location.hash}" title="${ctx.app.label}"></iframe>`);
+      view.innerHTML = String(html`<h1 class="visually-hidden">${ctx.app.label}</h1><iframe class="kraalco-embed" src="${src}${location.hash}" title="${ctx.app.label}"></iframe>`);
       const frame = view.querySelector('iframe');
 
       const keepHash = () => {

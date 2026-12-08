@@ -1,11 +1,11 @@
 // Backup and restore (roadmap 8.7.8; the audit's P5): DATA_DIR, and the MongoDB database when MONGODB_URL is set.
 //
-//   node app.js --backup <folder>            writes <folder>/nooblyjs-cloud-<time>/ (data/, mongodb/, manifest.json)
+//   node app.js --backup <folder>            writes <folder>/kraalco-<time>/ (data/, mongodb/, manifest.json)
 //   node app.js --restore <backup> [--force] puts it back into DATA_DIR (and the database)
 //
 // Both take DATA_DIR's lock (src/platform/lock.js), so they refuse while the app is running: with the app stopped no
 // file or record changes mid-copy, and the backup is consistent across the folder and the database. The keys
-// (SESSION_SECRET, HERO_SECRET_KEY, INFRA_SECRET_KEY, SETTINGS_SECRET) are not in either: keep them in your secret
+// (SESSION_SECRET, KRAALCO_SECRET_KEY, INFRA_SECRET_KEY, SETTINGS_SECRET) are not in either: keep them in your secret
 // store, because a restore opens the encrypted values only with the same ones.
 import fs from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
@@ -13,8 +13,8 @@ import readline from 'node:readline';
 import path from 'node:path';
 import { lockDataDir, LOCK_FILE } from './lock.js';
 
-export const BACKUP_PREFIX = 'nooblyjs-cloud-';
-/** The collections of ours in a shared database: hero-co's, and the customers and payments accelerators'. */
+export const BACKUP_PREFIX = 'kraalco-';
+/** The collections of ours in a shared database: KraalCo's, and the customers and payments accelerators'. */
 const OURS = /^(hero|cx|pay)_/;
 const quiet = { warn() {} };
 
@@ -105,7 +105,7 @@ export async function restore({ dataDir, mongodbUrl, mongodbDatabase, from, forc
   const manifest = JSON.parse(await fs.readFile(path.join(from, 'manifest.json'), 'utf8').catch(() => {
     throw new Error(`${from} is not a backup (it has no manifest.json).`);
   }));
-  if (manifest.app !== 'nooblyjs-cloud') throw new Error(`${from} is not a NooblyJS Cloud backup.`);
+  if (manifest.app !== 'nooblyjs-cloud') throw new Error(`${from} is not a KraalCo backup.`);
   if (manifest.mongodb && !mongodbUrl) throw new Error('This backup holds MongoDB collections: set MONGODB_URL (and MONGODB_DATABASE) to restore them.');
   if (!manifest.mongodb && mongodbUrl) throw new Error('This backup has no MongoDB collections (it was made without MONGODB_URL): unset MONGODB_URL to restore it.');
 

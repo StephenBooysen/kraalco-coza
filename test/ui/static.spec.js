@@ -1,7 +1,7 @@
 // Roadmap 5.2, desktop and phone: create a Static Site on the Local network (publish directory, single-page app, no
 // start command, no instances, free), see what it serves with the Bandwidth and Cache hit rate meters, open it under
 // its path, deploy again, roll back at once, change single-page app without a rebuild, and see the meters on the
-// dashboard. The in-process agent (HERO_LOCAL_AGENT=mock) builds it; test/static.test.js covers the serving rules.
+// dashboard. The in-process agent (KRAALCO_LOCAL_AGENT=mock) builds it; test/static.test.js covers the serving rules.
 import { test, expect } from '@playwright/test';
 
 const WS = '/w/exclusivity-life';

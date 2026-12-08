@@ -73,8 +73,8 @@ test('the theme is a verbatim copy of nooblyjs/styling/styles.css, loaded with B
   const index = await t.get('/');
   assert.match(index.text, /bootstrap@5\.3\.3\/dist\/css\/bootstrap\.min\.css/);
   assert.match(index.text, /bootstrap-icons@1\.11\.3/);
-  assert.ok(index.text.indexOf('/css/styles.css') < index.text.indexOf('/css/hero-co.css'), 'styles.css before hero-co.css');
-  assert.equal((await t.get('/css/hero-co.css')).status, 200);
+  assert.ok(index.text.indexOf('/css/styles.css') < index.text.indexOf('/css/kraalco.css'), 'styles.css before kraalco.css');
+  assert.equal((await t.get('/css/kraalco.css')).status, 200);
   assert.match((await t.get('/js/app.js')).headers.get('content-type'), /javascript/);
 });
 
@@ -104,7 +104,7 @@ test('the development sign-in starts a session (HttpOnly cookie, fresh CSRF toke
   assert.equal(res.status, 303);
   assert.equal(res.location, '/w/exclusivity-life');
   const cookies = res.headers.getSetCookie().join('\n');
-  assert.match(cookies, /hero\.sid=[^;]+; Path=\/; Expires=[^;]+; HttpOnly; SameSite=Lax/);
+  assert.match(cookies, /kraalco\.sid=[^;]+; Path=\/; Expires=[^;]+; HttpOnly; SameSite=Lax/);
   assert.match(cookies, /noobly\.csrf=[\w-]+; Path=\/; SameSite=Lax(?!; HttpOnly)/);
   assert.equal((await t.get('/api/v1/me', { jar })).json.id, 'stevie');
   const ops = await t.post('/dev/login', { form: { person: 'ops-platform' } });

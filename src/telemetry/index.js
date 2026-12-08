@@ -79,7 +79,7 @@ export function createTelemetry({ serviceRegistry, eventEmitter, platform, recor
       if (!lines.length) return;
       const added = logs.add(p.tenantId, p.workload, lines);
       realtime.publish(p.tenantId, 'log', { service: p.workload, lines: forClient(p.workload, added) });
-    }).catch((err) => log.warn?.(`[hero-co] build lines for ${p.workload}: ${err.message}`));
+    }).catch((err) => log.warn?.(`[kraalco] build lines for ${p.workload}: ${err.message}`));
   };
   eventEmitter.on('infrastructure.deploy.succeeded', onDeployEnd);
   eventEmitter.on('infrastructure.deploy.failed', onDeployEnd);
@@ -90,8 +90,8 @@ export function createTelemetry({ serviceRegistry, eventEmitter, platform, recor
   };
   const sweep = async () => logs.sweep(await workspaceIds());
   const intervals = timers ? [
-    setInterval(() => flush().catch((err) => log.warn?.(`[hero-co] telemetry flush: ${err.message}`)), FLUSH_MS),
-    setInterval(() => sweep().catch((err) => log.warn?.(`[hero-co] log sweep: ${err.message}`)), SWEEP_MS),
+    setInterval(() => flush().catch((err) => log.warn?.(`[kraalco] telemetry flush: ${err.message}`)), FLUSH_MS),
+    setInterval(() => sweep().catch((err) => log.warn?.(`[kraalco] log sweep: ${err.message}`)), SWEEP_MS),
   ] : [];
   for (const i of intervals) i.unref?.();
   if (timers) setTimeout(() => sweep().catch(() => {}), 30_000).unref?.();
@@ -115,7 +115,7 @@ export function createTelemetry({ serviceRegistry, eventEmitter, platform, recor
       eventEmitter.off('infrastructure.deploy.succeeded', onDeployEnd);
       eventEmitter.off('infrastructure.deploy.failed', onDeployEnd);
       await chain;
-      await flush().catch((err) => log.warn?.(`[hero-co] telemetry flush at shutdown: ${err.message}`));
+      await flush().catch((err) => log.warn?.(`[kraalco] telemetry flush at shutdown: ${err.message}`));
     },
   };
 }

@@ -1,5 +1,5 @@
 // Where records live (roadmap 8.7.8; the audit's P5). The customers and payments accelerators keep theirs with
-// hero-co's: MongoDB when MONGODB_URL is set, else files under DATA_DIR. Never memory: until 8.7.8 the customers
+// KraalCo's: MongoDB when MONGODB_URL is set, else files under DATA_DIR. Never memory: until 8.7.8 the customers
 // accelerator's were, so a restart lost every customer, the consent ledger and the unsubscribe list, and a password
 // reset to an existing person failed ("customer … not found"). Runs on files, and on MongoDB when CI sets MONGODB_URL.
 import { test } from 'node:test';
@@ -13,7 +13,7 @@ import { ROOT } from '../src/config.js';
 const require = createRequire(import.meta.url);
 const { context: cxContext } = require('nooblyjs-accl-customers');
 const cx = () => cxContext.systemContext('test');
-const mongo = (name) => (process.env.MONGODB_URL ? { mongodbDatabase: `hero_test_${name}_${process.pid}` } : {});
+const mongo = (name) => (process.env.MONGODB_URL ? { mongodbDatabase: `kraalco_test_${name}_${process.pid}` } : {});
 
 test('customers, their consent and payments records survive a restart; a reset email reaches an existing person', async () => {
   const dataDir = await tempDir();
@@ -37,7 +37,7 @@ test('customers, their consent and payments records survive a restart; a reset e
     const before = b.outbox().length;
     assert.equal((await b.post('/api/v1/auth/forgot-password', { body: { email: 'ada@restart.dev' }, headers: { origin: b.base } })).status, 202);
     const mail = b.outbox().slice(before).find((m) => m.to === 'ada@restart.dev');
-    assert.match(mail?.subject ?? '', /Reset your NooblyJS Cloud password/);
+    assert.match(mail?.subject ?? '', /Reset your KraalCo password/);
 
     // Where they are: files under DATA_DIR without MongoDB, collections beside hero_* with it.
     if (process.env.MONGODB_URL) {
@@ -90,6 +90,6 @@ test('with MONGODB_URL, payments records left in DATA_DIR/payments stop the star
   await fs.writeFile(path.join(dataDir, 'payments', 'pay_invoices.json'), '{}');
   const config = { ...loadConfig({ NODE_ENV: 'test' }), dataDir, mongodbUrl: 'mongodb://127.0.0.1:1' };
   await assert.rejects(createApp({ config }), /holds payments records in files \(1\), but with MONGODB_URL they are read from MongoDB now/);
-  await assert.rejects(fs.access(path.join(dataDir, 'hero-co.lock')), 'refused before taking the lock');
+  await assert.rejects(fs.access(path.join(dataDir, 'kraalco.lock')), 'refused before taking the lock');
   await fs.rm(dataDir, { recursive: true, force: true });
 });

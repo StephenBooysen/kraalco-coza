@@ -7,7 +7,7 @@ import nodemailer from 'nodemailer';
 const SCHEMES = ['smtp:', 'smtps:'];
 
 /**
- * "NooblyJS Cloud <no-reply@example.com>" or "no-reply@example.com" → { name, address }, or null when it is not an
+ * "KraalCo <no-reply@example.com>" or "no-reply@example.com" → { name, address }, or null when it is not an
  * address.
  * @param {string|null|undefined} value
  * @returns {{ address: string, name?: string }|null}
@@ -32,7 +32,7 @@ export function mailProblem({ smtpUrl, emailFrom }) {
     return 'SMTP_URL is not a URL: smtps://user:password@smtp.example.com:465 (or smtp://… on 587 with STARTTLS).';
   }
   if (!SCHEMES.includes(url.protocol)) return `SMTP_URL must start smtps:// or smtp://, not ${url.protocol}//.`;
-  if (!emailFrom) return 'EMAIL_FROM is required with SMTP_URL: the address account emails come from, e.g. "NooblyJS Cloud <no-reply@example.com>".';
+  if (!emailFrom) return 'EMAIL_FROM is required with SMTP_URL: the address account emails come from, e.g. "KraalCo <no-reply@example.com>".';
   if (!parseFrom(emailFrom)) return `EMAIL_FROM is not an email address: "${emailFrom}".`;
   return null;
 }

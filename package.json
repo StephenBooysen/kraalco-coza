@@ -1,7 +1,7 @@
 {
-  "name": "nooblyjs-apps-hero-co",
+  "name": "kraalco",
   "version": "0.1.0",
-  "description": "NooblyJS Cloud: self-service hosting (repo to live service, metrics and logs) on nooblyjs-core and the infrastructure, customers and payments accelerators.",
+  "description": "KraalCo: self-service hosting (repo to live service, metrics and logs) on nooblyjs-core and the infrastructure, customers and payments accelerators.",
   "license": "UNLICENSED",
   "private": true,
   "type": "module",
@@ -16,7 +16,7 @@
     "test": "node --test --test-force-exit \"test/**/*.test.js\"",
     "test:ui": "playwright test",
     "test:ui:install": "playwright install chromium",
-    "docker:build": "docker build -f Dockerfile -t nooblyjs-cloud ..",
+    "docker:build": "docker build -f Dockerfile -t kraalco ..",
     "setup": "bash scripts/install-all.sh"
   },
   "dependencies": {

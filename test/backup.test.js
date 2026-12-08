@@ -16,7 +16,7 @@ import { ROOT } from '../src/config.js';
 const require = createRequire(import.meta.url);
 const { context: cxContext } = require('nooblyjs-accl-customers');
 const MONGO = process.env.MONGODB_URL ?? null;
-const db = (name) => `hero_test_${name}_${process.pid}`;
+const db = (name) => `kraalco_test_${name}_${process.pid}`;
 
 /** Drops a test database (MongoDB runs only). */
 async function dropDatabase(name) {
@@ -44,12 +44,12 @@ test('a backup restored into a new DATA_DIR and database starts with everything 
     const account = await a.billing.ensureWorkspace('exclusivity-life');
 
     // While the app runs, a backup refuses (it takes DATA_DIR's lock).
-    await assert.rejects(backup({ dataDir: source, mongodbUrl: MONGO, mongodbDatabase: from.mongodbDatabase, out }), /Another NooblyJS Cloud is using/);
+    await assert.rejects(backup({ dataDir: source, mongodbUrl: MONGO, mongodbDatabase: from.mongodbDatabase, out }), /Another KraalCo is using/);
     await a.close({ keepData: true, keepDatabase: true });
     a = null;
 
     const { dir, manifest } = await backup({ dataDir: source, mongodbUrl: MONGO, mongodbDatabase: from.mongodbDatabase, out, version: 'test' });
-    assert.match(path.basename(dir), /^nooblyjs-cloud-\d{4}-\d\d-\d\dT/);
+    assert.match(path.basename(dir), /^kraalco-\d{4}-\d\d-\d\dT/);
     assert.ok(manifest.files > 0);
     await assert.rejects(fs.access(path.join(dir, 'data', LOCK_FILE)), 'the lock is never copied');
     if (MONGO) {
@@ -115,7 +115,7 @@ test('node app.js --backup and --restore, as an operator runs them', async () =>
   const env = { ...process.env, NODE_ENV: 'test', DATA_DIR: dataDir, MONGODB_URL: '' };
   const run = promisify(execFile);
   const made = await run(process.execPath, ['app.js', '--backup', out], { cwd: ROOT, env });
-  assert.match(made.stdout, /Backed up .* \(1 files\) to .*nooblyjs-cloud-/);
+  assert.match(made.stdout, /Backed up .* \(1 files\) to .*kraalco-/);
   const [name] = await fs.readdir(out);
   const back = await run(process.execPath, ['app.js', '--restore', path.join(out, name)], { cwd: ROOT, env: { ...env, DATA_DIR: restored } });
   assert.match(back.stdout, /Restored the backup of .* Start the app with the same keys it had\./);

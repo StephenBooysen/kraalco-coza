@@ -1,4 +1,4 @@
-// Services on the platform (roadmap 2.2, 2.7; stack.md §4.1, §4.2). A NooblyJS Cloud service becomes a workload of
+// Services on the platform (roadmap 2.2, 2.7; stack.md §4.1, §4.2). A KraalCo service becomes a workload of
 // the infrastructure accelerator (`services.platform`, spec 8.1) whose tenant is the workspace id; plan names become
 // { cpu, memoryMb }. Environment values never leave this app: the workload carries a secretRef per variable, which the
 // platform resolves through us when it starts a container (8.2).
@@ -117,7 +117,7 @@ export function mergeDeploy(prev, patch) {
 export function followDeploys({ eventEmitter, records, realtime, platform, log }) {
   let chain = Promise.resolve();
   const later = (fn) => (payload) => {
-    chain = chain.then(() => fn(payload)).catch((err) => log?.warn?.(`[hero-co] deploy event: ${err.message}`));
+    chain = chain.then(() => fn(payload)).catch((err) => log?.warn?.(`[kraalco] deploy event: ${err.message}`));
   };
 
   async function serviceOf(p) {

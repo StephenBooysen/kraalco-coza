@@ -1,12 +1,12 @@
 ---
 inclusion: always
 type: Roadmap
-title: NooblyJS Cloud — Roadmap
-description: The build order for NooblyJS Cloud, phase by phase, with exit checks and the work it needs from nooblyjs-core and the three accelerators.
-tags: [hero-co, nooblyjs-cloud, steering, roadmap]
+title: KraalCo — Roadmap
+description: The build order for KraalCo, phase by phase, with exit checks and the work it needs from nooblyjs-core and the three accelerators.
+tags: [kraalco, steering, roadmap]
 ---
 
-# NooblyJS Cloud — Roadmap
+# KraalCo — Roadmap
 
 > **Status (2026-12-04):** Phases 0–2, 4, 5.1–5.4 and 7 are done; most of 3 and 6 are done on the mock cloud and the
 > Local network, with the cloud-account items open (3.2–3.7, 6.2, 6.3). Phase 8: accessibility, dark mode and the security
@@ -44,7 +44,7 @@ Ground rules for every phase:
 
 ### Dependency map
 
-| NooblyJS Cloud phase | Needs first |
+| KraalCo phase | Needs first |
 | --- | --- |
 | 0 Skeleton | — |
 | 1 Accounts | [cx] (done) · [pay 0–1] for the billing account on sign-up (can follow in Phase 7) |
@@ -65,8 +65,8 @@ Goal: the app boots with core and the three accelerators mounted, the theme, the
 - [x] 0.1 `package.json`: ESM, `engines >= 22.12`, `file:` links to core and the three accelerators, scripts (`start`, `dev`, `seed`, `test`, `test:ui`); `CLAUDE.md` pointing at these three files.
 - [x] 0.2 `app.js`: Express 5, one shared `EventEmitter`, `serviceRegistry.initialize(app, eventEmitter, …)`, providers per stack §3.1 (dev), core's CSP helper, `/health/live`.
 - [x] 0.3 `src/platform/accelerators.js`: `mount()` customers (`customer`, `marketing`) → payments (`payments`, `billing`, mock provider; stub until [pay 0] lands) → infrastructure (`/infrastructure`, `platform: { enabled: true }`, with the `host` object: auth, `requireRole`, audit, events, store, people, frame); reverse `shutdown()`. Test: all mount on Express 5; a missing capability mounts nothing.
-- [x] 0.4 Theme: copy `nooblyjs/styling/styles.css` verbatim to `public/css/styles.css`; load Bootstrap 5.3.3 and Bootstrap Icons 1.11.3 from jsDelivr before it; `public/css/hero-co.css` with JetBrains Mono and the token map of stack §5.
-- [x] 0.5 `.nj-` components in `hero-co.css`: status pill, stat tile, meter, option card, stepper, sticky summary, repo row, instance tile, log viewer shell, empty state.
+- [x] 0.4 Theme: copy `nooblyjs/styling/styles.css` verbatim to `public/css/styles.css`; load Bootstrap 5.3.3 and Bootstrap Icons 1.11.3 from jsDelivr before it; `public/css/kraalco.css` with JetBrains Mono and the token map of stack §5.
+- [x] 0.5 `.nj-` components in `kraalco.css`: status pill, stat tile, meter, option card, stepper, sticky summary, repo row, instance tile, log viewer shell, empty state.
 - [x] 0.6 Client: `router.js` (real URLs, deep links), `api.js`, `sse.js`, `charts.js` (area, stacked bar); the app shell (top bar, workspace switcher, sidebar from product §5) with an empty page per route.
 - [x] 0.7 Test harness: `node:test` on the mock cloud; Playwright smoke at desktop and phone width with a CSP-violation check.
 
@@ -122,12 +122,12 @@ Goal: Web, Private and Worker services build from GitHub and run on shared hosts
 
 **First, on local servers (decided 2026-11-20).** Before any cloud, services run on your own Ubuntu servers on the
 local network, through the infrastructure accelerator's spec **8.9 Local servers** (an outbound Node 22 agent driving
-Docker; LAN addresses, no TLS; live logs like Render's). The first server is this Codespace. hero-co's part:
+Docker; LAN addresses, no TLS; live logs like Render's). The first server is this Codespace. KraalCo's part:
 
 - [x] 3.0a **[infra 8.9]** Local servers in the accelerator (sites, enrolment, agent, `runtime-local`, telemetry).
 - [x] 3.0b Local sites in the region list ("Local network · lan-dev"); `resolveSecrets` hook opening sealed variables at deploy.
 - [x] 3.0c Service page: its URL `<base URL>/<workspace>/<service>/` (decided 2026-11-20: path routing on this app's URL, like Render; `src/routes/proxy.js`); live build log and a Logs terminal (search, errors only, pause). Public Git URLs as a source.
-- [x] 3.0d Exit check: this Codespace enrolled; a web service created in hero-co builds from a repo, runs as two instances
+- [x] 3.0d Exit check: this Codespace enrolled; a web service created in KraalCo builds from a repo, runs as two instances
   and answers on its LAN address; its logs stream live on the service page.
   (Run 2026-11-20 on this Codespace: `twin` from render-examples/express-hello-world, two instances at 1 vCPU / 2 GB,
   read-only, all capabilities dropped; a changed variable rolled both over with 171 of 171 requests answered; the
@@ -282,7 +282,7 @@ creation; a declined card is retried and the owner is emailed each time; a paid 
   provider fixed to replace on update, as its contract says), sessions in Redis with `REDIS_URL`, start-up warnings
   for what production lacks, `/health/ready`; the whole suite passes on MongoDB and Redis, and a sign-in survives a
   restart (`test/production.test.js`); the Docker image ran in production against both. CI in
-  `nooblyjs-apps/.github/workflows/hero-co.yml` (not yet run on GitHub). hero-co uses no core queue or cache, so
+  `nooblyjs-apps/.github/workflows/hero-co.yml` (not yet run on GitHub). KraalCo uses no core queue or cache, so
   Redis is sessions only. Open: several instances need core's sign-in records, the infrastructure FsStore and
   telemetry off `DATA_DIR`.*
 - [ ] 8.2 Second, third and fourth regions (Frankfurt, Virginia, Singapore): pools and ingress per region.
@@ -293,7 +293,7 @@ creation; a declined card is retried and the owner is emailed each time; a paid 
   sign-in; live event streams outliving access; origin-wide headers from proxied apps; the webhook parsing before
   checking; an unbounded rate limiter. Egress rules for builds and containers followed the same day (infra spec
   8.9 R14). Open before customers: a separate origin for Local network apps, userns-remap on hosts, rate limits in Redis for several instances.*
-- [x] 8.4 Dark mode in `hero-co.css` (`data-bs-theme="dark"`); accessibility audit (axe) on every screen.
+- [x] 8.4 Dark mode in `kraalco.css` (`data-bs-theme="dark"`); accessibility audit (axe) on every screen.
   *Done 2026-11-23 (`.claude/steering/accessibility.md`, `test/ui/a11y.spec.js`): axe's WCAG 2.2 AA rules pass on every screen,
   desktop and phone, in light and dark mode, and on the operator screens; fixed links told apart by colour only, the log
   header's contrast, scrolling tables and logs unreachable by keyboard, and touch targets under 44 px. Dark mode follows
@@ -329,7 +329,7 @@ creation; a declined card is retried and the owner is emailed each time; a paid 
   - [x] 8.7.6 **A CSP without public CDNs, and vendored assets** (S2). Bootstrap and Bootstrap Icons served from
     `public/vendor/`; `script-src` without jsDelivr, unpkg or Google Tag Manager; `integrity` on anything third-party
     that stays; a script inventory for the Billing page.
-    *`src/platform/csp.js`: hero-co's pages (Billing included) and the hosted checkout `script-src 'self'` (+ Stripe);
+    *`src/platform/csp.js`: KraalCo's pages (Billing included) and the hosted checkout `script-src 'self'` (+ Stripe);
     core's `/services` pages and the customers accelerator's screens also get the exact files they load (no whole
     host, no Tag Manager). Inventory in `security-review.md`; `test/csp.test.js` fetches each page and checks every
     third-party file it loads against its policy.*
@@ -337,11 +337,11 @@ creation; a declined card is retried and the owner is emailed each time; a paid 
       sign-in page loads Bootstrap's JS from jsDelivr), then empty `THIRD_PARTY` of scripts.
   - [x] 8.7.7 **One instance per `DATA_DIR`, enforced** (P3). An exclusive lock at start-up; a second process refuses
     to start; `production.md` says to deploy by stop-then-start.
-    *`src/platform/lock.js`: `DATA_DIR/hero-co.lock`, O_EXCL and a heartbeat; a copy that is gone (same host) or
+    *`src/platform/lock.js`: `DATA_DIR/kraalco.lock`, O_EXCL and a heartbeat; a copy that is gone (same host) or
     silent for 60 s gives it up. `--seed` and `--operator` refuse while the app runs; `test/lock.test.js`.*
   - [x] 8.7.8 **Backups and restore** (P5, P14). Payments records in MongoDB rather than JSON files; every store under
     `DATA_DIR` listed; a documented, tested backup and restore of `DATA_DIR` and MongoDB.
-    *The customers and payments accelerators keep their records with hero-co's (MongoDB, or `DATA_DIR/customers` and
+    *The customers and payments accelerators keep their records with KraalCo's (MongoDB, or `DATA_DIR/customers` and
     `/payments`): the customers accelerator's were in memory (P14, found here), so a restart lost customers, consent and
     the unsubscribe list, and a reset email to an existing person failed. People with a lost customer are linked again.
     `node app.js --backup` / `--restore`; `production.md` "What is where"; `test/stores.test.js`, `test/backup.test.js`.*
@@ -350,7 +350,7 @@ creation; a declined card is retried and the owner is emailed each time; a paid 
 
   *Soon after launch*
   - [x] 8.7.9 **No takeover through sign-up** (S3, S4). GitHub or Google never links into an unverified password
-    account without ending its password and sessions; sign-up never replaces a core credential hero-co did not make.
+    account without ending its password and sessions; sign-up never replaces a core credential KraalCo did not make.
     *2026-12-04: `auth.js` `endUnverifiedPassword` before a GitHub or Google link; a sign-up onto a credential with no person
     needs its password (`test/takeover-signup.test.js`, `test/takeover-link.test.js`).*
   - [ ] 8.7.10 **Operators sign in with a second factor** (S7, P12). TOTP or WebAuthn for operators; no automatic

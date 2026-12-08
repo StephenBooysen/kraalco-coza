@@ -1,4 +1,4 @@
-// The seed story's hero-co half (roadmap 2.8): on top of the infrastructure accelerator's seed (workloads and deploys
+// The seed story's KraalCo half (roadmap 2.8): on top of the infrastructure accelerator's seed (workloads and deploys
 // of exclusivity-life), the services a customer sees for them, their deploy records, a GitHub connection as stevie on
 // the mock GitHub, and the database and cache (records only: the platform runs them from 8.6 and 8.7).
 import { PLANS, REGIONS } from '../../public/js/shared/catalog.js';

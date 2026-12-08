@@ -1,6 +1,6 @@
 # Operator setup: a cloud region (roadmap 3.7)
 
-How an operator opens Johannesburg (`af-south` in hero-co's catalogue, the platform's `af-south-1`: AWS's name, so
+How an operator opens Johannesburg (`af-south` in KraalCo's catalogue, the platform's `af-south-1`: AWS's name, so
 the pools live in an AWS account) for customers. Everything below is done in the infrastructure accelerator's screens
 at `/infrastructure` (operator sign-in; `ops-platform` in development), except the environment.
 
@@ -60,7 +60,7 @@ The Local network's databases live on one Postgres server the operator runs (14 
 on this machine for backups). Give the app an admin login to it, from the environment only:
 
 ```bash
-HERO_LOCAL_POSTGRES_URL='postgres://postgres:<password>@127.0.0.1:5432/postgres' npm start
+KRAALCO_LOCAL_POSTGRES_URL='postgres://postgres:<password>@127.0.0.1:5432/postgres' npm start
 ```
 
 The start-up log says whether it answers (`local Postgres 127.0.0.1:5432 answers (18.x)`). Each customer database is a

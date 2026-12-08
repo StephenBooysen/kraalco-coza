@@ -156,7 +156,7 @@ vite.config.ts.timestamp-*
 .nx/workspace-data
 .nx/migrate-runs
 
-# NooblyJS Cloud (hero-co) app rules
+# KraalCo app rules
 node_modules/
 .application/
 .temp/

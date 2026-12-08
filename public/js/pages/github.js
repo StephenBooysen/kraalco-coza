@@ -20,7 +20,7 @@ export async function githubPage({ workspace, url }) {
   return {
     title: `GitHub · ${workspace.name}`,
     content: html`<div class="nj-page-head"><div><p class="nj-breadcrumb">${workspace.name}</p><h1 class="nj-title">GitHub</h1>
-        <p class="nj-lead">Your GitHub connection and which repositories NooblyJS Cloud can see.</p></div>
+        <p class="nj-lead">Your GitHub connection and which repositories KraalCo can see.</p></div>
         ${status.connected && status.canManage ? html`<a class="btn btn-secondary" href="${status.connectUrl}" data-reload>Change repo access</a>` : ''}</div>
       ${error ? html`<div class="alert alert-danger" role="alert">${error}</div>` : ''}
       ${justConnected ? html`<div class="alert alert-success" role="status">GitHub is connected. Pick a repository on the New service screen.</div>` : ''}

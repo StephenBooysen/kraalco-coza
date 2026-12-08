@@ -143,7 +143,7 @@ export function triggerCard(trigger, { task = 'send-receipt', fresh = null } = {
     <h2 class="nj-card-title" id="trigger-title">Trigger from code</h2>
     <p>Your services start a task with a POST to its URL, with the workflow's key as a bearer token. The input is any JSON up to ${WORKFLOW.inputKb} KB. The answer names the run; a GET of <code>…/runs/&lt;run id&gt;</code> with the same key says how it went.</p>
     <pre class="nj-code" tabindex="0" aria-label="Example request"><code>curl -X POST ${url} \\
-  -H "Authorization: Bearer $NOOBLY_TRIGGER_KEY" \\
+  -H "Authorization: Bearer $KRAALCO_TRIGGER_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{"input": {"orderId": 42}}'</code></pre>
     <p class="nj-meta">Each run gets ${TASK_ENV.map((k, i) => html`${i ? (i === TASK_ENV.length - 1 ? ' and ' : ', ') : ''}<code>${k}</code>`)} besides the service's own variables.</p>

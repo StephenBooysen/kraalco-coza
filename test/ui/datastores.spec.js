@@ -1,7 +1,7 @@
 // Roadmap 6.4, desktop and phone: create a Postgres database on the Local network (the short form, its plan priced in
 // the summary), see its page (connection details, Storage and Connections meters, backups, plan), reveal the connection
 // string by typing its name, back it up, create a Key Value store, and link the seeded database to the seeded api from
-// the api's Environment tab. The in-process agent and the stand-in Postgres engine run them (HERO_LOCAL_AGENT=mock).
+// the api's Environment tab. The in-process agent and the stand-in Postgres engine run them (KRAALCO_LOCAL_AGENT=mock).
 import { test, expect } from '@playwright/test';
 
 const WS = '/w/exclusivity-life';

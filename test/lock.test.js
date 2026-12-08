@@ -26,10 +26,10 @@ test('a second app on the same DATA_DIR refuses to start, and mounts nothing', a
     const holder = await readLock(t.dataDir);
     assert.equal(holder.pid, process.pid);
     assert.equal(holder.hostname, os.hostname());
-    await assert.rejects(createApp({ config: t.config, lock: { waitMs: 0 } }), /Another NooblyJS Cloud is using .* \(pid \d+ on .*\)\. Run one process per DATA_DIR/);
+    await assert.rejects(createApp({ config: t.config, lock: { waitMs: 0 } }), /Another KraalCo is using .* \(pid \d+ on .*\)\. Run one process per DATA_DIR/);
     // It waits for a held lock to go stale before refusing (a start right after a stop that killed the old one).
     const started = Date.now();
-    await assert.rejects(createApp({ config: t.config, lock: { waitMs: 300 } }), /Another NooblyJS Cloud/);
+    await assert.rejects(createApp({ config: t.config, lock: { waitMs: 300 } }), /Another KraalCo/);
     assert.ok(Date.now() - started >= 300, 'waited');
     // The first app is untouched and still holds the lock.
     assert.equal((await t.get('/health/live')).status, 200);

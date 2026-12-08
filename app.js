@@ -1,4 +1,4 @@
-// NooblyJS Cloud: starts the app (src/app.js) on PORT (default 11010).
+// KraalCo: starts the app (src/app.js) on PORT (default 11010).
 //
 //   npm start                  http://localhost:11010 (sign up at /, or /dev/login in development)
 //   npm run seed [-- --reset]  writes the seed story (infrastructure, then services and GitHub) into DATA_DIR and exits
@@ -50,53 +50,53 @@ if (args.has('--seed') && !config.sampleData) {
 // Another copy on the same DATA_DIR took the lock (this one was paused past its heartbeat): stop at once, before both
 // write the same files.
 const onLockLost = (holder) => {
-  console.error(`NooblyJS Cloud stopped: DATA_DIR is now in use by pid ${holder?.pid ?? '?'} on ${holder?.hostname ?? '?'}.`);
+  console.error(`KraalCo stopped: DATA_DIR is now in use by pid ${holder?.pid ?? '?'} on ${holder?.hostname ?? '?'}.`);
   process.exit(1);
 };
 // The one-off commands refuse at once while the app is running; a start waits for a stopped copy's lock to go stale.
 const oneOff = args.has('--seed') || args.has('--operator');
 
-let hero;
+let kraalco;
 try {
-  hero = await createApp({ config, seed: !args.has('--seed'), onLockLost, lock: oneOff ? { waitMs: 0 } : {} });
+  kraalco = await createApp({ config, seed: !args.has('--seed'), onLockLost, lock: oneOff ? { waitMs: 0 } : {} });
 } catch (err) {
-  console.error(`NooblyJS Cloud could not start: ${err.message}`);
+  console.error(`KraalCo could not start: ${err.message}`);
   process.exit(1);
 }
 
 if (args.has('--operator')) {
   const [email, role] = argv.slice(argv.indexOf('--operator') + 1);
   try {
-    const person = await hero.setOperator(email, role);
+    const person = await kraalco.setOperator(email, role);
     console.log(`${person.email} is ${person.operator ? `an operator (${person.operator})` : 'not an operator'}.`);
   } catch (err) {
     console.error(err.message);
     process.exitCode = 1;
   }
-  await hero.shutdown();
+  await kraalco.shutdown();
   process.exit();
 }
 
 if (args.has('--seed')) {
-  await hero.accelerators.mounted.infrastructure.seed({ reset: args.has('--reset') });
-  const result = await hero.seedRecords({ reset: args.has('--reset') });
+  await kraalco.accelerators.mounted.infrastructure.seed({ reset: args.has('--reset') });
+  const result = await kraalco.seedRecords({ reset: args.has('--reset') });
   console.log(`Seeded ${config.dataDir}${args.has('--reset') ? ' (reset)' : ''}: ${result.skipped ? `services ${result.skipped}` : `${result.services} services, ${result.deploys} deploys, GitHub as stevie`}.`);
-  await hero.shutdown();
+  await kraalco.shutdown();
   process.exit(0);
 }
 
 // Express 5 hands a listen failure (such as the port being taken by another copy of this app) to this callback, not
 // to a crash: stop everything, the local agent with it, rather than run without a port.
-const server = hero.app.listen(config.port, async (err) => {
+const server = kraalco.app.listen(config.port, async (err) => {
   if (err) {
     console.error(`Could not listen on port ${config.port}: ${err.code === 'EADDRINUSE' ? 'something else is using it (another copy of this app?)' : err.message}`);
-    await hero.shutdown();
+    await kraalco.shutdown();
     process.exit(1);
   }
-  console.log(`NooblyJS Cloud on ${config.publicUrl} (data in ${config.dataDir})`);
+  console.log(`KraalCo on ${config.publicUrl} (data in ${config.dataDir})`);
 });
 // Local servers' agents connect to /infrastructure/agent/v1 over a WebSocket (infra spec 8.9).
-hero.attachUpgrades(server);
+kraalco.attachUpgrades(server);
 
 // A stop has a deadline (roadmap 8.7.16, P11): a shutdown that hangs must not keep the process, and its lock, alive.
 const SHUTDOWN_MS = Number(process.env.SHUTDOWN_TIMEOUT_MS) || 10000;
@@ -110,7 +110,7 @@ async function stop(signal, exitCode = 0) {
     process.exit(1);
   }, SHUTDOWN_MS).unref();
   server.close();
-  await hero.shutdown();
+  await kraalco.shutdown();
   process.exit(exitCode);
 }
 process.on('SIGINT', () => stop('SIGINT'));

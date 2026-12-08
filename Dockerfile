@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1.7
-# NooblyJS Cloud (roadmap 8.1). hero-co depends on nooblyjs-core and three accelerators through file: links to sibling
+# KraalCo (roadmap 8.1). KraalCo depends on nooblyjs-core and three accelerators through file: links to sibling
 # checkouts, so the build context is the folder that holds all three repositories:
 #
 #   <root>/nooblyjs-core
 #   <root>/nooblyjs-accl/{nooblyjs-accl-customers,nooblyjs-accl-payments,nooblyjs-accl-infrastructure}
-#   <root>/heroco-coza                               (this file; Dockerfile.dockerignore beside it)
+#   <root>/kraalco-coza                               (this file; Dockerfile.dockerignore beside it)
 #
-#   npm run docker:build        (docker build -f Dockerfile -t nooblyjs-cloud ..)
+#   npm run docker:build        (docker build -f Dockerfile -t kraalco ..)
 #
 # Run it with DATA_DIR on a volume (the infrastructure accelerator's store, core's sign-in records and telemetry live
 # there) and the production environment in .claude/steering/production.md.
@@ -17,8 +17,8 @@ COPY nooblyjs-core/ nooblyjs-core/
 COPY nooblyjs-accl/nooblyjs-accl-customers/ nooblyjs-accl/nooblyjs-accl-customers/
 COPY nooblyjs-accl/nooblyjs-accl-payments/ nooblyjs-accl/nooblyjs-accl-payments/
 COPY nooblyjs-accl/nooblyjs-accl-infrastructure/ nooblyjs-accl/nooblyjs-accl-infrastructure/
-COPY heroco-coza/package.json heroco-coza/package-lock.json heroco-coza/
-WORKDIR /src/heroco-coza
+COPY kraalco-coza/package.json kraalco-coza/package-lock.json kraalco-coza/
+WORKDIR /src/kraalco-coza
 # --install-links copies the linked packages into node_modules (rather than symlinks to /src), so every package,
 # core included, resolves its dependencies from this one node_modules: one copy of nooblyjs-core, and its optional
 # mongodb driver found. No install scripts: ssh2's optional native speed-up is not needed.
@@ -29,12 +29,12 @@ FROM node:24-bookworm-slim
 ENV NODE_ENV=production \
     PORT=11010 \
     DATA_DIR=/data \
-    HERO_LOCAL_AGENT=off
+    KRAALCO_LOCAL_AGENT=off
 WORKDIR /app
-COPY --from=deps /src/heroco-coza/node_modules ./node_modules
-COPY heroco-coza/package.json heroco-coza/app.js ./
-COPY heroco-coza/src ./src
-COPY heroco-coza/public ./public
+COPY --from=deps /src/kraalco-coza/node_modules ./node_modules
+COPY kraalco-coza/package.json kraalco-coza/app.js ./
+COPY kraalco-coza/src ./src
+COPY kraalco-coza/public ./public
 RUN mkdir -p /data && chown node:node /data
 USER node
 VOLUME ["/data"]

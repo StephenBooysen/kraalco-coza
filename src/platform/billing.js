@@ -209,7 +209,7 @@ export function createBilling({ pay, accounts, records, platform, link, eventEmi
         await records.services.update(workspaceId, s.id, { suspendedBy: 'billing' });
         done.push(s.name);
       } catch (err) {
-        log.warn?.(`[hero-co] billing could not suspend ${workspaceId}/${s.name}: ${err.message}`);
+        log.warn?.(`[kraalco] billing could not suspend ${workspaceId}/${s.name}: ${err.message}`);
       }
     }
     await audit({ action: 'billing.suspended', actor: 'system', target: workspaceId, detail: { services: done } });
@@ -235,7 +235,7 @@ export function createBilling({ pay, accounts, records, platform, link, eventEmi
         await platform().workloads.resume(workspaceId, s.workload, { actor: ACTOR });
         done.push(s.name);
       } catch (err) {
-        if (err.code !== 'conflict') log.warn?.(`[hero-co] billing could not resume ${workspaceId}/${s.name}: ${err.message}`);
+        if (err.code !== 'conflict') log.warn?.(`[kraalco] billing could not resume ${workspaceId}/${s.name}: ${err.message}`);
       }
       await records.services.update(workspaceId, s.id, { suspendedBy: null });
     }
@@ -254,7 +254,7 @@ export function createBilling({ pay, accounts, records, platform, link, eventEmi
   const pending = new Set();
   const track = (p) => {
     pending.add(p);
-    p.catch((err) => log.error?.(`[hero-co] billing: ${err.stack ?? err.message}`)).finally(() => pending.delete(p));
+    p.catch((err) => log.error?.(`[kraalco] billing: ${err.stack ?? err.message}`)).finally(() => pending.delete(p));
   };
   const onDelinquent = (e) => {
     const ws = e?.data?.externalRef ?? workspaceOfAccount(e?.data?.accountId);
@@ -315,7 +315,7 @@ export function createBilling({ pay, accounts, records, platform, link, eventEmi
         await handOff({ at, hours });
         last = at;
       } catch (err) {
-        log.error?.(`[hero-co] billing usage hand-off failed: ${err.stack ?? err.message}`);
+        log.error?.(`[kraalco] billing usage hand-off failed: ${err.stack ?? err.message}`);
       }
     }
     schedule();

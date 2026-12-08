@@ -1,5 +1,5 @@
 // nooblyjs-core's own screens under /services (its Authentication Management, for platform operators): they post JSON
-// to core's routes. hero-co has no global JSON parser (each router parses its own), so core parses /services bodies
+// to core's routes. KraalCo has no global JSON parser (each router parses its own), so core parses /services bodies
 // itself; this checks it through the app, as the operator's browser does.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,7 +12,7 @@ before(async () => { t = await startApp({ cards: false }); });
 after(async () => { await t?.close(); });
 
 test('core\'s Invitations screen: a platform operator creates an invitation (the JSON body reaches core)', async () => {
-  // nooblyjs-core's start-up admin, signed in on its login page (hero-co answers it; the admin is a platform operator).
+  // nooblyjs-core's start-up admin, signed in on its login page (KraalCo answers it; the admin is a platform operator).
   const password = (await fs.readFile(path.join(t.dataDir, 'auth', 'INITIAL_ADMIN_PASSWORD.txt'), 'utf8')).match(/^password:\s*(\S+)/m)[1];
   const jar = cookieJar();
   const signedIn = await t.post('/services/authservice/api/login', { jar, body: { email: 'admin@localhost', password }, headers: { origin: t.base } });

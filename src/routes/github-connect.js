@@ -34,7 +34,7 @@ export function createGithubConnect({ express, session, accounts, github, config
       await audit({ action: 'github.connected', actor: req.person.id, target: intent.workspaceId, detail: { login: c.login, organisations: c.organisations } });
       res.redirect(303, back(intent.workspaceId, 'connected=1'));
     } catch (err) {
-      log?.warn?.(`[hero-co] GitHub connect for ${intent.workspaceId}: ${err.message}`);
+      log?.warn?.(`[kraalco] GitHub connect for ${intent.workspaceId}: ${err.message}`);
       res.redirect(303, back(intent.workspaceId, 'error=github'));
     }
   });

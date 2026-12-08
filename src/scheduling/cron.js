@@ -72,7 +72,7 @@ export function createCron({ records, platform, eventEmitter, realtime, telemetr
           started.push(s.name);
         } catch (err) {
           if (err.code === 'conflict') say(ws, s.name, `Skipped the ${hhmm(minute)} run: ${/already running/.test(err.message) ? 'the previous run is still going' : err.message}.`, 'warn');
-          else log.warn?.(`[hero-co] cron ${ws}/${s.name}: ${err.message}`);
+          else log.warn?.(`[kraalco] cron ${ws}/${s.name}: ${err.message}`);
         }
       }
     }
@@ -86,7 +86,7 @@ export function createCron({ records, platform, eventEmitter, realtime, telemetr
     // A second into the next minute, recomputed from the clock each time so the timer never drifts past a minute.
     const wait = 60_000 - (Date.now() % 60_000) + 1_000;
     timer = setTimeout(() => {
-      chain = chain.then(() => tick(new Date())).catch((err) => log.warn?.(`[hero-co] cron tick: ${err.message}`));
+      chain = chain.then(() => tick(new Date())).catch((err) => log.warn?.(`[kraalco] cron tick: ${err.message}`));
       schedule();
     }, wait);
     timer.unref?.();
@@ -96,7 +96,7 @@ export function createCron({ records, platform, eventEmitter, realtime, telemetr
   // ----- the follower
   const serviceOf = async (p) => (p?.tenantId && p.workload ? records.services.byName(p.tenantId, p.workload) : null);
   const later = (fn) => (p) => {
-    chain = chain.then(() => fn(p)).catch((err) => log.warn?.(`[hero-co] job event: ${err.message}`));
+    chain = chain.then(() => fn(p)).catch((err) => log.warn?.(`[kraalco] job event: ${err.message}`));
   };
   const onRun = (type) => later(async (p) => {
     const s = await serviceOf(p);

@@ -30,7 +30,7 @@ handling, rate limits, the payments SAQ A scope.
   answers the same 401, redeliveries deploy once. Workflow keys are 256-bit, stored as SHA-256, constant-time compare,
   every failure the same 401.
 - **Secrets at rest.** AES-256-GCM with the record as associated data (a sealed value moved to another record will
-  not open); the key from `HERO_SECRET_KEY` (required in production); never in an API answer except an audited reveal.
+  not open); the key from `KRAALCO_SECRET_KEY` (required in production); never in an API answer except an audited reveal.
 - **Containers.** `--cap-drop ALL`, `no-new-privileges`, PID, memory and CPU limits, read-only root with a small
   `/tmp`, ports bound to 127.0.0.1, one Docker network per workspace; the runtime templates run as the `node` user.
 - **Rate limits.** Sign-in per email (10 / 15 min) and per IP (50 / 15 min), sign-up per IP, email sends per person
@@ -39,15 +39,15 @@ handling, rate limits, the payments SAQ A scope.
   provider's hosted fields, which production refuses); our API sees setup ids, the brand and the last four digits.
   The CSP has no `unsafe-inline`; finding 1 was the one way found to run a script of someone else's on our pages.
 - **The Billing page's scripts** (PCI DSS 4.0.1 6.4.3; roadmap 8.7.6, `src/platform/csp.js`, `test/csp.test.js`).
-  Billing is hero-co's own page (`public/index.html`), and its policy is `script-src 'self'`, plus
+  Billing is KraalCo's own page (`public/index.html`), and its policy is `script-src 'self'`, plus
   `https://js.stripe.com` when Stripe takes the cards. Its scripts, all from this origin and all in this repository
   or a linked one at a pinned commit:
 
   | Script | From | Why |
   | --- | --- | --- |
-  | `/js/theme.js` | hero-co | Light or dark before the page draws. |
-  | `/js/app.js` and the modules it imports (`/js/**`) | hero-co | The app: router, API, pages. |
-  | `/js/pages/billing.js`, `/js/components/card-prompt.js` | hero-co | The Billing page and the *Add a card* prompt. |
+  | `/js/theme.js` | KraalCo | Light or dark before the page draws. |
+  | `/js/app.js` and the modules it imports (`/js/**`) | KraalCo | The app: router, API, pages. |
+  | `/js/pages/billing.js`, `/js/components/card-prompt.js` | KraalCo | The Billing page and the *Add a card* prompt. |
   | `BillingSummary`, `CardForm` (`/admin/payments/…` modules) | nooblyjs-accl-payments | The summary and the card form. |
   | `https://js.stripe.com/v3/` | Stripe | The Payment Element (card fields in Stripe's own frames). Only with Stripe. |
 

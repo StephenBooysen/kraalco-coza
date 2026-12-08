@@ -1,5 +1,5 @@
 // Charts as SVG strings (no chart library, no inline styles): colours come from CSS classes per metric
-// (hero-co.css .nj-chart-<metric>), so metric colours stay fixed as the style guide says. Pure functions: tested in
+// (kraalco.css .nj-chart-<metric>), so metric colours stay fixed as the style guide says. Pure functions: tested in
 // Node by test/charts.test.js.
 
 export const METRICS = ['cpu', 'memory', 'requests', 'bandwidth'];

@@ -199,7 +199,7 @@ export function createAuth({ express, session, accounts, core, link, config, aud
   });
 
   /** Email and password against core's authservice. → { person } or { status, error } */
-  const DECOY_EMAIL = 'timing-decoy@hero-co.invalid';
+  const DECOY_EMAIL = 'timing-decoy@kraalco.invalid';
   let decoyReady = null;
   const ensureDecoy = () => (decoyReady ??= core.createUser({
     email: DECOY_EMAIL, fullName: 'Timing decoy', password: `${crypto.randomBytes(24).toString('base64url')}9`, role: 'user',
@@ -361,7 +361,7 @@ export function createAuth({ express, session, accounts, core, link, config, aud
     passport.authenticate('github', { session: false }, async (err, profile) => {
       try {
         if (err || !profile) {
-          log?.warn?.(`[hero-co] GitHub sign-in failed: ${err?.message ?? 'no profile'}`);
+          log?.warn?.(`[kraalco] GitHub sign-in failed: ${err?.message ?? 'no profile'}`);
           return res.redirect(303, '/?error=github');
         }
         const intent = req.session.githubIntent ?? {};
@@ -414,7 +414,7 @@ export function createAuth({ express, session, accounts, core, link, config, aud
 
   // ---- nooblyjs-core's login page (the only sign-in screen) --------------------------
   // Mounted ahead of core and of the /services gate: the page itself is core's, the answers are this app's, so a
-  // sign-in makes a hero-co session (session epoch, rate limits, audit, customer link) and lands on returnUrl or home.
+  // sign-in makes a KraalCo session (session epoch, rate limits, audit, customer link) and lands on returnUrl or home.
   const A = '/services/authservice';
   const login = express.Router();
   const sameSite = (req) => {
@@ -435,20 +435,20 @@ export function createAuth({ express, session, accounts, core, link, config, aud
   login.get([`${A}/redeem-invitation`, `${A}/views/redeem-invitation.html`], (req, res) => res.redirect(302, '/invite'));
   login.get(`${A}/api/branding`, (req, res) => res.json({
     success: true,
-    data: { appName: 'NooblyJS Cloud', logoUrl: '/images/nooblyjs-logo.png', stylesheetUrl: null, homeUrl: req.person ? session.homeOf(req.person) : '/' },
+    data: { appName: 'KraalCo', logoUrl: '/images/nooblyjs-logo.png', stylesheetUrl: null, homeUrl: req.person ? session.homeOf(req.person) : '/' },
   }));
   // Core's sign-in page asks this first: with AUTH_TYPE=google it goes straight to Google (?local=1 keeps the password form).
   login.get(`${A}/api/sso-config`, (req, res) => res.json({ success: true, data: googleOnly ? { enabled: true, provider: 'google', initiateUrl: GOOGLE_START } : { enabled: false, provider: null, initiateUrl: null } }));
 
   // ---- Google (AUTH_TYPE=google), on core's paths ------------------------------------------
-  // Answered here, ahead of core, like its login API: a Google sign-in makes a hero-co session and, the first time, a
+  // Answered here, ahead of core, like its login API: a Google sign-in makes a KraalCo session and, the first time, a
   // person and their workspace (as GitHub sign-up does). The redirect URI registered with Google is GOOGLE_CALLBACK on
   // PUBLIC_URL.
   // The redirect URI: GOOGLE_REDIRECT_BASE (or PUBLIC_URL) + the callback path. Register exactly this with Google.
   const googleRedirectUri = `${config.google?.redirectBase ?? config.publicUrl}${GOOGLE_CALLBACK}`;
   if (googleOnly) {
     const googleBase = googleMock ? url('/dev/google') : null;
-    log?.info?.(`[hero-co] Google sign-in${googleMock ? ' (mock Google at /dev/google)' : ''}: the authorised redirect URI is ${googleRedirectUri}`);
+    log?.info?.(`[kraalco] Google sign-in${googleMock ? ' (mock Google at /dev/google)' : ''}: the authorised redirect URI is ${googleRedirectUri}`);
     passport.use('google', new GoogleStrategy({
       clientID: config.google?.clientId ?? 'mock-google-client',
       clientSecret: config.google?.clientSecret ?? 'mock-google-secret',
@@ -468,7 +468,7 @@ export function createAuth({ express, session, accounts, core, link, config, aud
     passport.authenticate('google', { session: false }, async (err, profile) => {
       try {
         if (err || !profile) {
-          log?.warn?.(`[hero-co] Google sign-in failed: ${err?.message ?? 'no profile'}`);
+          log?.warn?.(`[kraalco] Google sign-in failed: ${err?.message ?? 'no profile'}`);
           return res.redirect(303, '/?error=google');
         }
         const intent = req.session.googleIntent ?? {};
@@ -517,7 +517,7 @@ export function createAuth({ express, session, accounts, core, link, config, aud
     })(req, res, next);
   });
   // Core's meaning: signed in with a live core session (req.session.authToken, which core's /services gate checks).
-  // A hero-co session whose core session has expired is asked for the password again, rather than sent round in a loop.
+  // A KraalCo session whose core session has expired is asked for the password again, rather than sent round in a loop.
   login.get(`${A}/api/auth/check`, async (req, res) => {
     const token = req.session?.authToken;
     const live = Boolean(req.person && token) && Boolean(await core.validateSession(token).catch(() => null));
@@ -526,7 +526,7 @@ export function createAuth({ express, session, accounts, core, link, config, aud
   login.post(`${A}/api/login`, express.json({ limit: '16kb' }), async (req, res, next) => {
     try {
       // Login CSRF: the form posts from this site only.
-      if (!sameSite(req)) return res.status(403).json({ success: false, error: 'Sign in from the NooblyJS Cloud sign-in page.' });
+      if (!sameSite(req)) return res.status(403).json({ success: false, error: 'Sign in from the KraalCo sign-in page.' });
       const email = normaliseEmail(text(req.body?.email, 254));
       const password = typeof req.body?.password === 'string' ? req.body.password.slice(0, 1024) : '';
       const out = await passwordSignIn(req, res, email, password);
@@ -586,9 +586,9 @@ export function googleMockRoutes(express) {
       <span class="nj-meta">${esc(u.email)}${u.email_verified ? '' : ' (not verified)'}</span></form></li>`).join('');
     res.type('html').send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mock Google · choose an account</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/hero-co.css"></head>
+<link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/kraalco.css"></head>
 <body class="nj-dev-login"><main class="nj-card nj-dev-card"><p class="nj-eyebrow">Mock Google (development)</p>
-<h1>Choose an account</h1><p class="lead">to continue to NooblyJS Cloud</p><ul class="nj-dev-people">${rows}</ul></main></body></html>`);
+<h1>Choose an account</h1><p class="lead">to continue to KraalCo</p><ul class="nj-dev-people">${rows}</ul></main></body></html>`);
   });
   router.post('/o/oauth2/v2/auth', express.urlencoded({ extended: false }), (req, res) => {
     const user = GOOGLE_MOCK_USERS.find((u) => u.sub === req.body.user);
@@ -645,9 +645,9 @@ export function githubMockRoutes(express) {
       <span class="nj-meta">${esc(u.email)}</span></form></li>`).join('');
     res.type('html').send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mock GitHub · authorize</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/hero-co.css"></head>
+<link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/kraalco.css"></head>
 <body class="nj-dev-login"><main class="nj-card nj-dev-card"><p class="nj-eyebrow">Mock GitHub (development)</p>
-<h1>Authorize NooblyJS Cloud</h1><p class="lead">Sign in to GitHub as:</p><ul class="nj-dev-people">${rows}</ul></main></body></html>`);
+<h1>Authorize KraalCo</h1><p class="lead">Sign in to GitHub as:</p><ul class="nj-dev-people">${rows}</ul></main></body></html>`);
   });
 
   router.post('/login/oauth/authorize', express.urlencoded({ extended: false }), (req, res) => {

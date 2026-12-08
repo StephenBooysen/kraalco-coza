@@ -23,7 +23,7 @@ test('only the owner may invite, and the invitation is emailed with a single-use
   assert.equal(res.json.emailSent, true);
   const mail = t.outbox().at(-1);
   assert.equal(mail.to, 'grace@navy.mil');
-  assert.equal(mail.subject, 'Stevie invited you to Exclusivity Life on NooblyJS Cloud');
+  assert.equal(mail.subject, 'Stevie invited you to Exclusivity Life on KraalCo');
 
   const list = await t.get(`${WS}/members`, { as: 'stevie' });
   assert.deepEqual(list.json.members.map((m) => [m.personId, m.role]), [['stevie', 'Owner']]);

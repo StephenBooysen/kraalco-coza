@@ -11,45 +11,45 @@ export const IDENTITY_NAMESPACE = 'nooblyjs-cloud';
 export const CONSENT_TEXT = 'Send me product news and tips by email. You can unsubscribe at any time.';
 export const CONSENT_TEXT_VERSION = '2026-11-19';
 
-const wrap = (body) => `<!DOCTYPE html><html><body style="font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#241C1A;background:#FBF7F3;padding:24px">${body}<p style="color:#7A6A63;font-size:13px">NooblyJS Cloud</p></body></html>`;
+const wrap = (body) => `<!DOCTYPE html><html><body style="font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#241C1A;background:#FBF7F3;padding:24px">${body}<p style="color:#7A6A63;font-size:13px">KraalCo</p></body></html>`;
 
 /** Account emails. Keys are fixed; the customers accelerator keeps the content, which operators may edit. */
 export const TEMPLATES = [
   {
     key: 'cloud-verify-email',
-    name: 'NooblyJS Cloud: verify email',
+    name: 'KraalCo: verify email',
     variables: [{ name: 'person.name', required: true, sample: 'Stevie' }, { name: 'verifyUrl', required: true, sample: 'https://cloud.example/verify-email?token=x' }],
-    subject: 'Verify your email for NooblyJS Cloud',
-    html: wrap('<p>Hi {{person.name}},</p><p>Welcome to NooblyJS Cloud. Confirm this is your email address:</p><p><a href="{{verifyUrl}}">Verify email</a></p><p>The link works for 24 hours. If you did not sign up, ignore this email.</p>'),
-    text: 'Hi {{person.name}},\n\nWelcome to NooblyJS Cloud. Confirm this is your email address:\n{{verifyUrl}}\n\nThe link works for 24 hours. If you did not sign up, ignore this email.',
+    subject: 'Verify your email for KraalCo',
+    html: wrap('<p>Hi {{person.name}},</p><p>Welcome to KraalCo. Confirm this is your email address:</p><p><a href="{{verifyUrl}}">Verify email</a></p><p>The link works for 24 hours. If you did not sign up, ignore this email.</p>'),
+    text: 'Hi {{person.name}},\n\nWelcome to KraalCo. Confirm this is your email address:\n{{verifyUrl}}\n\nThe link works for 24 hours. If you did not sign up, ignore this email.',
   },
   {
     key: 'cloud-welcome',
-    name: 'NooblyJS Cloud: welcome',
+    name: 'KraalCo: welcome',
     variables: [{ name: 'person.name', required: true, sample: 'Stevie' }, { name: 'workspaceUrl', required: true, sample: 'https://cloud.example/w/acme' }],
-    subject: 'Welcome to NooblyJS Cloud',
+    subject: 'Welcome to KraalCo',
     html: wrap('<p>Hi {{person.name}},</p><p>Your workspace is ready. Connect GitHub and launch your first service:</p><p><a href="{{workspaceUrl}}">Open your workspace</a></p>'),
     text: 'Hi {{person.name}},\n\nYour workspace is ready. Connect GitHub and launch your first service:\n{{workspaceUrl}}',
   },
   {
     key: 'cloud-password-reset',
-    name: 'NooblyJS Cloud: reset password',
+    name: 'KraalCo: reset password',
     variables: [{ name: 'person.name', required: true, sample: 'Stevie' }, { name: 'resetUrl', required: true, sample: 'https://cloud.example/reset-password?token=x' }],
-    subject: 'Reset your NooblyJS Cloud password',
+    subject: 'Reset your KraalCo password',
     html: wrap('<p>Hi {{person.name}},</p><p>Someone asked to reset the password for this email address. Choose a new password:</p><p><a href="{{resetUrl}}">Reset password</a></p><p>The link works for 1 hour. If it was not you, ignore this email: your password has not changed.</p>'),
     text: 'Hi {{person.name}},\n\nSomeone asked to reset the password for this email address. Choose a new password:\n{{resetUrl}}\n\nThe link works for 1 hour. If it was not you, ignore this email: your password has not changed.',
   },
   {
     key: 'cloud-workspace-invite',
-    name: 'NooblyJS Cloud: workspace invitation',
+    name: 'KraalCo: workspace invitation',
     variables: [{ name: 'inviter.name', required: true, sample: 'Stevie' }, { name: 'workspace.name', required: true, sample: 'Exclusivity Life' }, { name: 'inviteUrl', required: true, sample: 'https://cloud.example/invite?token=x' }],
-    subject: '{{inviter.name}} invited you to {{workspace.name}} on NooblyJS Cloud',
-    html: wrap('<p>{{inviter.name}} invited you to the <strong>{{workspace.name}}</strong> workspace on NooblyJS Cloud.</p><p><a href="{{inviteUrl}}">Accept the invitation</a></p><p>The invitation works for 7 days.</p>'),
-    text: '{{inviter.name}} invited you to the {{workspace.name}} workspace on NooblyJS Cloud.\n\nAccept the invitation:\n{{inviteUrl}}\n\nThe invitation works for 7 days.',
+    subject: '{{inviter.name}} invited you to {{workspace.name}} on KraalCo',
+    html: wrap('<p>{{inviter.name}} invited you to the <strong>{{workspace.name}}</strong> workspace on KraalCo.</p><p><a href="{{inviteUrl}}">Accept the invitation</a></p><p>The invitation works for 7 days.</p>'),
+    text: '{{inviter.name}} invited you to the {{workspace.name}} workspace on KraalCo.\n\nAccept the invitation:\n{{inviteUrl}}\n\nThe invitation works for 7 days.',
   },
   {
     key: 'cloud-services-suspended',
-    name: 'NooblyJS Cloud: paid services suspended',
+    name: 'KraalCo: paid services suspended',
     variables: [{ name: 'person.name', required: true, sample: 'Stevie' }, { name: 'workspace.name', required: true, sample: 'Exclusivity Life' }, { name: 'services', required: true, sample: 'web, api' }, { name: 'billingUrl', required: true, sample: 'https://cloud.example/w/acme/billing' }],
     subject: 'Paid services in {{workspace.name}} are suspended',
     html: wrap('<p>Hi {{person.name}},</p><p>We could not collect payment for <strong>{{workspace.name}}</strong> after the last retry, so we suspended its paid services: {{services}}. Their data and settings are kept.</p><p>Add a working card on the Billing page: the open invoices are paid straight away and the services resume.</p><p><a href="{{billingUrl}}">Open Billing</a></p>'),
@@ -126,7 +126,7 @@ export function createCustomersLink({ cx, systemContext, accounts, log, audit = 
       }
       return customer.id;
     } catch (err) {
-      log?.warn?.(`[hero-co] customers link failed for ${person.id}: ${err.message}`);
+      log?.warn?.(`[kraalco] customers link failed for ${person.id}: ${err.message}`);
       audit({ action: 'customers.link-failed', actor: person.id, target: person.id, detail: { error: err.message } });
       return null;
     }
@@ -175,12 +175,12 @@ export function createCustomersLink({ cx, systemContext, accounts, log, audit = 
       } catch (err) {
         // A person whose customer record is gone (kept in memory until roadmap 8.7.8): link them again, send once more.
         if (!person || !customerId || !missing(err)) throw err;
-        log?.warn?.(`[hero-co] customer ${customerId} of ${person.id} is missing: linking them again.`);
+        log?.warn?.(`[kraalco] customer ${customerId} of ${person.id} is missing: linking them again.`);
         await sendTo(await linkPerson({ ...person, customerId: null }));
       }
       return true;
     } catch (err) {
-      log?.warn?.(`[hero-co] email ${template} failed: ${err.message}`);
+      log?.warn?.(`[kraalco] email ${template} failed: ${err.message}`);
       audit({ action: 'email.failed', actor: 'system', target: person?.id ?? 'invitation', detail: { template, error: err.message } });
       return false;
     }

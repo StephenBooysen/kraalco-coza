@@ -1,4 +1,4 @@
-// createApp(): the NooblyJS Cloud Express app, without listening (app.js listens; the tests use an ephemeral port).
+// createApp(): the KraalCo Express app, without listening (app.js listens; the tests use an ephemeral port).
 //
 // Order: security headers → session cookie, who is signed in, CSRF → core's /services portal gated to platform
 // operators → nooblyjs-core → dev sign-in and mock GitHub (not in production) → health → gates → the operator frame
@@ -86,7 +86,7 @@ export async function createApp({ config = loadConfig(), serviceRegistry = requi
   const dataLock = await lockDataDir(config.dataDir, {
     ...lock,
     log: { warn: (line) => console.warn(line) },
-    onLost: onLockLost ?? ((holder) => console.error(`[hero-co] DATA_DIR's lock is now held by pid ${holder?.pid ?? '?'} on ${holder?.hostname ?? '?'}: this process must stop.`)),
+    onLost: onLockLost ?? ((holder) => console.error(`[kraalco] DATA_DIR's lock is now held by pid ${holder?.pid ?? '?'} on ${holder?.hostname ?? '?'}: this process must stop.`)),
   });
 
   const app = express();
@@ -127,14 +127,14 @@ export async function createApp({ config = loadConfig(), serviceRegistry = requi
     security: { apiKeyAuth: { requireApiKey: false, apiKeys: [] }, servicesAuth: { requireLogin: true } },
   });
   serviceRegistry.settings?.('file', { filepath: settingsFile });
-  const log = serviceRegistry.logger('console', { instanceName: 'hero-co' });
+  const log = serviceRegistry.logger('console', { instanceName: 'kraalco' });
   // Records: MongoDB in production (MONGODB_URL), core's file provider otherwise (stack.md §3.1, roadmap 8.1).
   const data = config.mongodbUrl
     ? serviceRegistry.dataService('mongodb', { instanceName: 'nooblyjs-cloud', connectionString: config.mongodbUrl, database: config.mongodbDatabase })
     : serviceRegistry.dataService('file', { instanceName: 'nooblyjs-cloud', dataDir: path.join(config.dataDir, 'data') });
-  for (const line of productionWarnings(config)) log.warn?.(`[hero-co] ${line}`);
+  for (const line of productionWarnings(config)) log.warn?.(`[kraalco] ${line}`);
   if (!config.nodeEnv) {
-    log.warn?.('[hero-co] NODE_ENV is not set: the development sign-in, the development people and sample data are off. For development, run npm start (it assumes NODE_ENV=development); for production, set NODE_ENV=production.');
+    log.warn?.('[kraalco] NODE_ENV is not set: the development sign-in, the development people and sample data are off. For development, run npm start (it assumes NODE_ENV=development); for production, set NODE_ENV=production.');
   }
   const accounts = createAccounts({ data });
   await accounts.init();
@@ -179,7 +179,7 @@ export async function createApp({ config = loadConfig(), serviceRegistry = requi
   const realtime = createRealtime();
   let shell = null;
   const host = createHost({ express, session, accounts, dataDir: config.dataDir, frame: () => shell.frame });
-  const audit = (entry) => host.record(entry).catch((err) => log.warn?.(`[hero-co] audit write failed: ${err.message}`));
+  const audit = (entry) => host.record(entry).catch((err) => log.warn?.(`[kraalco] audit write failed: ${err.message}`));
   host.events.on((event) => realtime.publish(OPERATORS, 'infrastructure', event));
   shell = createShell({
     express,
@@ -263,10 +263,10 @@ export async function createApp({ config = loadConfig(), serviceRegistry = requi
     await seedDevPeople({ accounts, core, link });
     if (!config.test) await billing.seedDevelopment('exclusivity-life');
   }
-  accounts.onWorkspaceCreated((ws) => billing.ensureWorkspace(ws).then(() => undefined, (err) => log.warn?.(`[hero-co] billing account for ${ws.id} failed: ${err.message}`)));
+  accounts.onWorkspaceCreated((ws) => billing.ensureWorkspace(ws).then(() => undefined, (err) => log.warn?.(`[kraalco] billing account for ${ws.id} failed: ${err.message}`)));
   await billing.init();
-  if (config.smtpUrl) log.info?.(`[hero-co] Account emails are sent through ${describeTransport(config.smtpUrl)} from ${config.emailFrom}.`);
-  else if (!mailTransport) log.warn?.(`[hero-co] No SMTP_URL${config.emailOff ? ' (EMAIL=off)' : ''}: account emails go to the customers accelerator's console outbox only.`);
+  if (config.smtpUrl) log.info?.(`[kraalco] Account emails are sent through ${describeTransport(config.smtpUrl)} from ${config.emailFrom}.`);
+  else if (!mailTransport) log.warn?.(`[kraalco] No SMTP_URL${config.emailOff ? ' (EMAIL=off)' : ''}: account emails go to the customers accelerator's console outbox only.`);
 
   if (seed) {
     const infraDir = path.join(config.dataDir, 'infrastructure');
@@ -289,7 +289,7 @@ export async function createApp({ config = loadConfig(), serviceRegistry = requi
   // Prices from the payments catalogue (the create form's Summary): not a secret, so no sign-in.
   app.get('/api/v1/prices', (req, res) => res.json(billing.prices()));
   app.use('/api/v1', createWorkspacesApi({ express, session, accounts, link, config, audit, realtime, records, secrets, github, platform, telemetry, cron, tasks, billing, pay: accelerators.mounted.payments }));
-  app.use('/api/v1', createApi({ express, session, realtime, accelerators: accelerators.describe, about: { name: 'nooblyjs-cloud', version: VERSION }, ...(eventsRecheckMs ? { recheckMs: eventsRecheckMs } : {}) }));
+  app.use('/api/v1', createApi({ express, session, realtime, accelerators: accelerators.describe, about: { name: 'kraalco', version: VERSION }, ...(eventsRecheckMs ? { recheckMs: eventsRecheckMs } : {}) }));
   app.use(express.static(path.join(ROOT, 'public'), { index: false, redirect: false }));
   app.use(createGithubConnect({ express, session, accounts, github, config, audit, log }));
   // GitHub's push webhook (roadmap 3.8): no sign-in; the HMAC of the body is the proof.
@@ -342,7 +342,7 @@ export async function createApp({ config = loadConfig(), serviceRegistry = requi
     platform,
     core,
     link,
-    /** The seed story's hero-co half (services, deploys, GitHub) on top of the infrastructure seed. */
+    /** The seed story's KraalCo half (services, deploys, GitHub) on top of the infrastructure seed. */
     seedRecords: ({ reset = false } = {}) => seedRecords({ records, secrets, platform, accounts, reset }),
     /** For the tests: resolves when the platform has no operation under way and every deploy event is written. */
     async idle() {
@@ -380,7 +380,7 @@ function withTimeout(promise, ms) {
 
 /**
  * What a production start-up lacks without failing (the missing secrets fail where they are used: SESSION_SECRET
- * above, HERO_SECRET_KEY in secrets.js, PAY_SIGNING_SECRET in the payments accelerator).
+ * above, KRAALCO_SECRET_KEY in secrets.js, PAY_SIGNING_SECRET in the payments accelerator).
  * @returns {string[]}
  */
 export function productionWarnings(config) {
@@ -404,12 +404,12 @@ async function ensureCoreAdmins({ accounts, core, log }) {
     let person = await accounts.findPersonByEmail(admin.email);
     if (!person) {
       person = await accounts.createPerson({ name: admin.fullName || 'Administrator', email: admin.email, emailVerified: true, operator: 'platform', signedUpWith: 'core-admin' });
-      log.info?.(`[hero-co] ${admin.email} (nooblyjs-core admin) is a platform operator.`);
+      log.info?.(`[kraalco] ${admin.email} (nooblyjs-core admin) is a platform operator.`);
     }
     // The admin deploys like a customer, in a workspace of their own (/w/<id>; services at /<id>/<service>/).
     if (person.signedUpWith === 'core-admin' && !(await accounts.workspacesFor(person.id)).length) {
       const ws = await accounts.createWorkspace({ name: person.name || 'Administrator', ownerId: person.id });
-      log.info?.(`[hero-co] ${admin.email} has the workspace ${ws.id}.`);
+      log.info?.(`[kraalco] ${admin.email} has the workspace ${ws.id}.`);
     }
   }
 }

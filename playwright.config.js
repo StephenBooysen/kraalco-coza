@@ -23,6 +23,6 @@ export default defineConfig({
     timeout: 60_000,
     reuseExistingServer: false,
     // The in-process agent: the browser tests check screens, not this machine's Docker.
-    env: { PORT: String(port), DATA_DIR: dataDir, PUBLIC_URL: baseURL, NODE_ENV: 'development', HERO_LOCAL_AGENT: 'mock' },
+    env: { PORT: String(port), DATA_DIR: dataDir, PUBLIC_URL: baseURL, NODE_ENV: 'development', KRAALCO_LOCAL_AGENT: 'mock' },
   },
 });

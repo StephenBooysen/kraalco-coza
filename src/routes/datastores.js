@@ -131,7 +131,7 @@ export function addDataStoreRoutes(router, { records, platform, config, audit, r
       if (err.code === 'conflict') return invalid(res, [{ path: restore ? 'into' : 'name', message: `You already have a ${type === 'postgres' ? 'database' : 'store'} called ${name}.` }]);
       if (err.code === 'quota') return sendError(res, 429, 'quota', err.message);
       if (err.code === 'not_found') return sendError(res, 404, 'not_found', err.message);
-      if (err.code === 'invalid') return invalid(res, Object.entries(fields).map(([path, message]) => ({ path: path.startsWith('plan') ? 'plan' : path, message: path === 'region' && region.local ? 'The Local network has no Postgres server yet: the operator sets HERO_LOCAL_POSTGRES_URL.' : message })));
+      if (err.code === 'invalid') return invalid(res, Object.entries(fields).map(([path, message]) => ({ path: path.startsWith('plan') ? 'plan' : path, message: path === 'region' && region.local ? 'The Local network has no Postgres server yet: the operator sets KRAALCO_LOCAL_POSTGRES_URL.' : message })));
       throw err;
     }
     await audit({ action: restore ? 'datastore.restored' : 'datastore.created', actor: req.person.id, target: ws, detail: { service: name, type, plan: plan.key, region: region.id, ...(restore ? { from: restore.from, backup: restore.backup } : {}) } });

@@ -61,7 +61,7 @@ export function githubHookRoutes({ express, records, github, platform, audit, re
           await audit({ action: 'service.deployed', actor: `github:${pusher}`, target: s.workspaceId, detail: { service: s.name, trigger: 'push', branch, commit: commit ?? null } });
           realtime.publish(s.workspaceId, 'deploy', { service: s.name, status: 'deploying' });
         } catch (err) {
-          log?.warn?.(`[hero-co] push deploy of ${s.workspaceId}/${s.name}: ${err.message}`);
+          log?.warn?.(`[kraalco] push deploy of ${s.workspaceId}/${s.name}: ${err.message}`);
           deploys.push({ workspace: s.workspaceId, service: s.name, skipped: err.message });
         }
       }

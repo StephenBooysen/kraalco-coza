@@ -82,18 +82,18 @@ export async function startApp(options = {}) {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
   // MONGODB_URL runs the suite on MongoDB (CI does): each app its own database, dropped by close().
-  const mongo = process.env.MONGODB_URL ? { mongodbUrl: process.env.MONGODB_URL, mongodbDatabase: `hero_test_${process.pid}_${++apps}` } : {};
+  const mongo = process.env.MONGODB_URL ? { mongodbUrl: process.env.MONGODB_URL, mongodbDatabase: `kraalco_test_${process.pid}_${++apps}` } : {};
   const config = { ...loadConfig({ NODE_ENV: 'test' }), ...mongo, dataDir, publicUrl: base, ...(options.config ?? {}) };
   const { cards = true, dataDir: _dataDir, ...rest } = options;
-  const hero = await createApp({ config, mockStepMs: 0, jobCheckMs: 0, telemetryTimers: false, cronTimers: false, taskTimers: false, billingTimers: false, ...rest, ...(options.config ? { config } : {}) });
-  server.on('request', hero.app);
+  const kraalco = await createApp({ config, mockStepMs: 0, jobCheckMs: 0, telemetryTimers: false, cronTimers: false, taskTimers: false, billingTimers: false, ...rest, ...(options.config ? { config } : {}) });
+  server.on('request', kraalco.app);
   // The development workspaces pay with a test card unless a test says otherwise (paid instance types need one).
-  if (cards) for (const ws of ['exclusivity-life', 'amara-labs']) await addTestCard(hero, ws);
-  hero.attachUpgrades(server);
+  if (cards) for (const ws of ['exclusivity-life', 'amara-labs']) await addTestCard(kraalco, ws);
+  kraalco.attachUpgrades(server);
   const call = caller(base);
-  const outbox = () => hero.accelerators.mounted.customers.marketing.channels.email.outbox;
+  const outbox = () => kraalco.accelerators.mounted.customers.marketing.channels.email.outbox;
   return {
-    ...hero,
+    ...kraalco,
     base,
     dataDir,
     call,
@@ -118,8 +118,8 @@ export async function startApp(options = {}) {
     async close({ keepDatabase = false, keepData = false } = {}) {
       await new Promise((resolve) => server.close(resolve));
       server.closeAllConnections?.();
-      if (hero.config.mongodbUrl && !keepDatabase) await hero.data.provider.db_?.dropDatabase().catch(() => {});
-      await hero.shutdown();
+      if (kraalco.config.mongodbUrl && !keepDatabase) await kraalco.data.provider.db_?.dropDatabase().catch(() => {});
+      await kraalco.shutdown();
       if (!keepData) await fs.rm(dataDir, { recursive: true, force: true });
     },
   };
@@ -129,11 +129,11 @@ export async function startApp(options = {}) {
  * Saves a test card for a workspace's billing account through the mock provider's hosted fields (what CardForm does
  * in a browser). 4242 4242 4242 4242 pays; 4000 0000 0000 0341 is saved, then declined.
  */
-export async function addTestCard(hero, workspaceId, number = '4242424242424242') {
-  const account = await hero.billing.ensureWorkspace(workspaceId);
-  const setup = await hero.pay.payments.setupMethod(account.id);
-  hero.pay.mock.hostedFields.attach(setup.clientSecret, { number, expMonth: 12, expYear: new Date().getUTCFullYear() + 3, cvc: '123' });
-  return hero.pay.payments.confirmMethod(account.id, setup.setupId);
+export async function addTestCard(kraalco, workspaceId, number = '4242424242424242') {
+  const account = await kraalco.billing.ensureWorkspace(workspaceId);
+  const setup = await kraalco.pay.payments.setupMethod(account.id);
+  kraalco.pay.mock.hostedFields.attach(setup.clientSecret, { number, expMonth: 12, expYear: new Date().getUTCFullYear() + 3, cvc: '123' });
+  return kraalco.pay.payments.confirmMethod(account.id, setup.setupId);
 }
 
 /** Connects a workspace to the mock GitHub as `login` ('octo-dev' or 'stevie'), the way a browser would. */

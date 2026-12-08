@@ -60,7 +60,7 @@ test('5.2 create: the publish directory is checked and kept; the build gets its 
 
 test('5.1 the site answers under its path: cache headers, ETag, redirects under the prefix, _headers, 404.html, sandboxed', async () => {
   const site = `${t.base}/exclusivity-life/docs`;
-  let r = await fetch(`${site}/`, { headers: { cookie: 'hero.sid=secret; theirs=1' } });
+  let r = await fetch(`${site}/`, { headers: { cookie: 'kraalco.sid=secret; theirs=1' } });
   assert.equal(r.status, 200);
   assert.match(await r.text(), /<h1>v1<\/h1>/);
   assert.equal(r.headers.get('cache-control'), 'no-cache');

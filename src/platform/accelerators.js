@@ -83,7 +83,7 @@ export async function mountAccelerators({ app, eventEmitter, serviceRegistry, in
   ]);
   const customers = customersModule.default ?? customersModule;
 
-  // Where an accelerator keeps its records (roadmap 8.7.8): with hero-co's, in MongoDB when it is set (collections
+  // Where an accelerator keeps its records (roadmap 8.7.8): with KraalCo's, in MongoDB when it is set (collections
   // cx_* and pay_* beside hero_*), else in files under DATA_DIR/<name>. Never the accelerators' default, memory, which
   // a restart empties (customers, the consent ledger and the unsubscribe list among them).
   const storeFor = (name) => (config.mongodbUrl
@@ -124,7 +124,7 @@ export async function mountAccelerators({ app, eventEmitter, serviceRegistry, in
     });
 
     if (paymentsModule) {
-      // Billing (roadmap 7.1–7.3; stack.md §3.4): its records with hero-co's (storeFor: MongoDB, or DATA_DIR/payments); emails
+      // Billing (roadmap 7.1–7.3; stack.md §3.4): its records with KraalCo's (storeFor: MongoDB, or DATA_DIR/payments); emails
       // through the customers accelerator; Stripe when its keys are in the environment, else the mock provider.
       mounted.payments = await paymentsModule.mount(app, eventEmitter, serviceRegistry, {
         modules: ['payments', 'billing'],
@@ -135,10 +135,10 @@ export async function mountAccelerators({ app, eventEmitter, serviceRegistry, in
         provider: { type: config.payProvider ?? 'mock' },
         customers: mounted.customers,
         currency: 'USD',
-        brand: 'NooblyJS Cloud',
+        brand: 'KraalCo',
         publicUrl: config.publicUrl,
         billingUrl: (account) => (account.externalRef ? `${config.publicUrl}/w/${account.externalRef}/billing` : null),
-        seller: { name: 'NooblyJS Cloud' },
+        seller: { name: 'KraalCo' },
         auth: { roleResolver: (req) => req.person?.payRoles ?? [] },
         jobs: { enabled: payJobs },
         ...(payClock ? { clock: payClock } : {}),
@@ -162,7 +162,7 @@ export async function mountAccelerators({ app, eventEmitter, serviceRegistry, in
         site: { id: 'lan-dev', name: 'Local network', bind: '127.0.0.1', ...(config.localAgent === 'mock' ? { ports: { min: 29000, max: 29999 } } : {}) },
         agent: config.localAgent === 'off' ? null : config.localAgent,
         controller: `http://127.0.0.1:${config.port}`,
-        // Postgres for the Local network (roadmap 6.2; infra 8.6): an admin URL from HERO_LOCAL_POSTGRES_URL (never in
+        // Postgres for the Local network (roadmap 6.2; infra 8.6): an admin URL from KRAALCO_LOCAL_POSTGRES_URL (never in
         // a file of ours), or a stand-in with the mock agent (tests).
         ...(config.localAgent === 'mock' ? { postgres: { engine: infrastructureModule.createMockPostgres() } } : config.localPostgresUrl ? { postgres: { url: config.localPostgresUrl } } : {}),
       },

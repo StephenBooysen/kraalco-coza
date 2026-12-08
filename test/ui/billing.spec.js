@@ -174,11 +174,11 @@ test('the hosted checkout: an operator emails a payment link, the customer pays 
   await page.goto(`${href}?return=${encodeURIComponent('/w/amara-labs/billing')}`);
   await expect(page.getByRole('heading', { level: 1, name: 'Payment' })).toBeVisible();
   await expect(page.locator('#pay-co-amount')).toHaveText('$12.34');
-  await expect(page.getByRole('link', { name: /Back to NooblyJS Cloud/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Back to KraalCo/ })).toBeVisible();
   await typeCard(page, '4242 4242 4242 4242');
   await page.getByRole('button', { name: 'Pay $12.34' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Payment received' })).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText('Visa ·· 4242')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Return to NooblyJS Cloud now' })).toHaveAttribute('href', new RegExp(`/w/amara-labs/billing\\?payment=succeeded&invoice=${number}$`));
+  await expect(page.getByRole('link', { name: 'Return to KraalCo now' })).toHaveAttribute('href', new RegExp(`/w/amara-labs/billing\\?payment=succeeded&invoice=${number}$`));
   expect(problems).toEqual([]);
 });

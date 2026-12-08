@@ -252,7 +252,7 @@ export function createMetrics({ filing = null, now = () => Date.now(), log = {} 
           await filing.create(pathOf(s.key), body);
         } catch (err) {
           s.dirty = true;
-          log.warn?.(`[hero-co] could not save metrics for ${s.key}: ${err.message}`);
+          log.warn?.(`[kraalco] could not save metrics for ${s.key}: ${err.message}`);
         }
       }
     },

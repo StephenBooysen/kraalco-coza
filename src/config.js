@@ -15,7 +15,7 @@ export const NODE_ENVS = ['development', 'test', 'production'];
  *   github: { clientId: string|undefined, clientSecret: string|undefined }, secretKey: string|undefined }}
  */
 function localAgentOf(env, development) {
-  if (['fork', 'mock', 'off'].includes(env.HERO_LOCAL_AGENT)) return env.HERO_LOCAL_AGENT;
+  if (['fork', 'mock', 'off'].includes(env.KRAALCO_LOCAL_AGENT)) return env.KRAALCO_LOCAL_AGENT;
   if (env.NODE_ENV === 'test') return 'mock';
   if (!development) return 'off';
   return fs.existsSync('/var/run/docker.sock') ? 'fork' : 'off';
@@ -45,11 +45,11 @@ export function loadConfig(env = process.env) {
     appDomain: env.APP_DOMAIN ?? 'nooblyjs.app',
     // The agent for the Local network region (infra spec 8.9) on this machine: 'fork' runs the real agent with this
     // machine's Docker, 'mock' an in-process one (tests), 'off' none. Default: 'mock' in tests, 'off' in production,
-    // in development 'fork' when Docker's socket is here, otherwise 'off'. HERO_LOCAL_AGENT overrides.
+    // in development 'fork' when Docker's socket is here, otherwise 'off'. KRAALCO_LOCAL_AGENT overrides.
     localAgent: localAgentOf(env, development),
     // The Local network's Postgres server (roadmap 6.2): an admin connection string, such as
     // postgres://postgres:<password>@127.0.0.1:5432/postgres. Customer databases are made on it, each with its own role.
-    localPostgresUrl: env.HERO_LOCAL_POSTGRES_URL || null,
+    localPostgresUrl: env.KRAALCO_LOCAL_POSTGRES_URL || null,
     // One proxy hop: set TRUST_PROXY=1 behind a load balancer; Codespaces port forwarding is one (TRUST_PROXY=0 turns it off).
     trustProxy: env.TRUST_PROXY !== '0' && (env.TRUST_PROXY === '1' || env.TRUST_PROXY === 'true' || env.CODESPACES === 'true'),
     // The development sign-in (/dev/login, X-Dev-Person), the mock GitHub and Google, and the development people:
@@ -89,7 +89,7 @@ export function loadConfig(env = process.env) {
       redirectBase: /^https?:\/\/[^/\s]+/.test(env.GOOGLE_REDIRECT_BASE ?? '') ? env.GOOGLE_REDIRECT_BASE.trim().replace(/\/+$/, '') : null,
     },
     // Encrypts environment variables and GitHub tokens at rest (required in production; a dev key file otherwise).
-    secretKey: env.HERO_SECRET_KEY,
+    secretKey: env.KRAALCO_SECRET_KEY,
     // The infrastructure accelerator's secret store (cloud credentials) and nooblyjs-core's settings. Both read these
     // from the environment themselves, and fall back to SESSION_SECRET; production refuses that (roadmap 8.7.4).
     infraSecretKey: env.INFRA_SECRET_KEY || null,
@@ -138,14 +138,14 @@ export function productionProblem(config) {
   if (!config.production) return null;
   const keys = [
     ['SESSION_SECRET', config.sessionSecret],
-    ['HERO_SECRET_KEY', config.secretKey],
+    ['KRAALCO_SECRET_KEY', config.secretKey],
     ['INFRA_SECRET_KEY', config.infraSecretKey],
     ['SETTINGS_SECRET', config.settingsSecret],
   ];
   const missing = keys.filter(([, v]) => !v).map(([k]) => k);
   if (missing.length) return `Production needs ${missing.join(', ')}: a long random string each (openssl rand -hex 32), all different.`;
   if (new Set(keys.map(([, v]) => v)).size !== keys.length) {
-    return 'SESSION_SECRET, HERO_SECRET_KEY, INFRA_SECRET_KEY and SETTINGS_SECRET must all differ: rotating one must not open, or lock, the others.';
+    return 'SESSION_SECRET, KRAALCO_SECRET_KEY, INFRA_SECRET_KEY and SETTINGS_SECRET must all differ: rotating one must not open, or lock, the others.';
   }
   if (config.cspMode === 'off') return 'CSP_MODE=off sends no Content-Security-Policy: production keeps it (CSP_MODE=report-only to find what it blocks).';
   if (!config.smtpUrl && !config.emailOff && !config.mailTransport) {

@@ -19,7 +19,7 @@ import { REGIONS } from '../../public/js/shared/catalog.js';
 import { isReserved } from '../platform/reserved.js';
 
 const LOCAL = new Set(REGIONS.filter((r) => r.local).map((r) => r.id));
-const OURS = new Set(['hero.sid', 'noobly.csrf', 'noobly.dev-person', 'connect.sid']);
+const OURS = new Set(['kraalco.sid', 'noobly.csrf', 'kraalco.dev-person', 'connect.sid']);
 const HOP = new Set(['connection', 'keep-alive', 'proxy-authenticate', 'proxy-authorization', 'te', 'trailer', 'transfer-encoding', 'upgrade']);
 const SANDBOX = 'sandbox allow-scripts allow-forms allow-popups allow-modals allow-downloads';
 // Headers a service may not set on our origin (roadmap 8.3): cookies and its own CSP (it gets our sandbox), and the
@@ -77,7 +77,7 @@ export function createServiceProxy({ records, platform, eventEmitter, log = {}, 
       routes.set(key(ws, name), { urls: endpoints.map((e) => e.url), next: 0 });
     } catch (err) {
       if (err.code === 'not_found') routes.delete(key(ws, name));
-      else log.warn?.(`[hero-co] proxy routes for ${ws}/${name}: ${err.message}`);
+      else log.warn?.(`[kraalco] proxy routes for ${ws}/${name}: ${err.message}`);
     }
   }
 
@@ -112,7 +112,7 @@ export function createServiceProxy({ records, platform, eventEmitter, log = {}, 
       const loc = up.headers.location;
       if (typeof loc === 'string' && loc.startsWith('/') && !loc.startsWith('//') && !loc.startsWith(prefix)) res.setHeader('location', `${prefix.replace(/\/$/, '')}${loc}`);
       res.statusCode = up.statusCode ?? 502;
-      up.on('data', (chunk) => { res.heroBytes = (res.heroBytes ?? 0) + chunk.length; });
+      up.on('data', (chunk) => { res.kraalcoBytes = (res.kraalcoBytes ?? 0) + chunk.length; });
       up.pipe(res);
     });
     upstream.on('timeout', () => upstream.destroy(new Error('timeout')));
@@ -120,7 +120,7 @@ export function createServiceProxy({ records, platform, eventEmitter, log = {}, 
       if (res.headersSent) return res.destroy();
       // Another instance may answer (only for requests without a body we have already sent on).
       if (attempt + 1 < route.urls.length && (req.method === 'GET' || req.method === 'HEAD')) return forward(req, res, route, rest, attempt + 1);
-      log.warn?.(`[hero-co] ${prefix} did not answer: ${err.message}`);
+      log.warn?.(`[kraalco] ${prefix} did not answer: ${err.message}`);
       res.status(502).type('text').send('This service is not answering. Its logs on the service page say why.');
     });
     // A request without a body is ended at once (a retry cannot pipe an ended request again).
@@ -137,14 +137,14 @@ export function createServiceProxy({ records, platform, eventEmitter, log = {}, 
     try {
       r = await platform().staticSites.respond(ws, route.site, { method: req.method, path, query, headers: { 'if-none-match': req.headers['if-none-match'] } });
     } catch (err) {
-      log.warn?.(`[hero-co] ${req.servicePrefix} site: ${err.message}`);
+      log.warn?.(`[kraalco] ${req.servicePrefix} site: ${err.message}`);
       return res.status(502).type('text').send('This site cannot be served right now. Try again shortly.');
     }
     takeHeaders(res, r.headers ?? {});
     const loc = r.headers?.location;
     if (typeof loc === 'string' && loc.startsWith('/') && !loc.startsWith('//')) res.setHeader('location', `${req.servicePrefix.replace(/\/$/, '')}${loc}`);
-    res.heroHit = r.hit === true;
-    res.heroBytes = r.body?.length ?? 0;
+    res.kraalcoHit = r.hit === true;
+    res.kraalcoBytes = r.body?.length ?? 0;
     res.statusCode = r.status;
     res.end(r.body ?? undefined);
   }
@@ -167,7 +167,7 @@ export function createServiceProxy({ records, platform, eventEmitter, log = {}, 
       if (told) return;
       told = true;
       try {
-        onRequest(ws, name, { status: res.statusCode, bytes: res.heroBytes ?? Number(res.getHeader('content-length') ?? 0), hit: res.heroHit === true });
+        onRequest(ws, name, { status: res.statusCode, bytes: res.kraalcoBytes ?? Number(res.getHeader('content-length') ?? 0), hit: res.kraalcoHit === true });
       } catch { /* counting never breaks a request */ }
     };
     res.on('finish', tell);

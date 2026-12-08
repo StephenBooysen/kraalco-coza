@@ -85,7 +85,7 @@ test('customers cannot reach nooblyjs-core\'s /services portal; only its login p
   }
   assert.equal((await t.get('/services/authservice/views/request-invitation.html')).location, '/', 'Create New Account is the sign-up page');
   const branding = (await t.get('/services/authservice/api/branding')).json.data;
-  assert.deepEqual([branding.appName, branding.homeUrl], ['NooblyJS Cloud', '/']);
+  assert.deepEqual([branding.appName, branding.homeUrl], ['KraalCo', '/']);
   assert.equal((await t.get('/services/authservice/api/sso-config')).json.data.enabled, false);
   assert.equal((await t.get('/services/authservice/api/auth/check')).json.authenticated, false);
 });

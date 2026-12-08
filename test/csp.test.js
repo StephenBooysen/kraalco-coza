@@ -40,7 +40,7 @@ function allows(sources, url) {
 
 const NEVER = /cdn\.jsdelivr\.net(?![^\s]*\/npm\/[^\s]+@)|unpkg\.com(?![^\s]*@)|googletagmanager|google-analytics/;
 
-test('hero-co\'s pages, Billing among them, run scripts from this origin only', async () => {
+test('kraalco\'s pages, Billing among them, run scripts from this origin only', async () => {
   for (const page of ['/', '/w/exclusivity-life/billing', '/w/exclusivity-life/services/blog', '/infrastructure/', '/admin/payments/p/invoices/x', '/admin/marketing/p/preferences/x']) {
     const header = (await t.get(page, { as: 'stevie' })).headers.get('content-security-policy');
     const csp = parse(header);
@@ -86,7 +86,7 @@ test('every third-party file a served page loads is allowed by that page\'s poli
   }
 });
 
-test('hero-co\'s own page loads Bootstrap from public/vendor/, byte for byte the published files', async () => {
+test('kraalco\'s own page loads Bootstrap from public/vendor/, byte for byte the published files', async () => {
   const index = (await t.get('/')).text;
   assert.doesNotMatch(index, /cdn\.jsdelivr|unpkg/);
   const published = {
@@ -117,7 +117,7 @@ test('Stripe adds its own origins and nothing else; the operator policy never re
 
 test('production refuses CSP_MODE=off', () => {
   const env = {
-    NODE_ENV: 'production', SESSION_SECRET: 'a-0123456789', HERO_SECRET_KEY: 'b-0123456789', INFRA_SECRET_KEY: 'c-0123456789',
+    NODE_ENV: 'production', SESSION_SECRET: 'a-0123456789', KRAALCO_SECRET_KEY: 'b-0123456789', INFRA_SECRET_KEY: 'c-0123456789',
     SETTINGS_SECRET: 'd-0123456789', EMAIL: 'off', INFRA_PROVIDERS: 'gcp',
   };
   assert.equal(productionProblem(loadConfig(env)), null);

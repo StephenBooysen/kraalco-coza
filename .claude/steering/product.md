@@ -1,15 +1,15 @@
 ---
 inclusion: always
 type: Steering
-title: NooblyJS Cloud — Product
-description: Source of truth for what NooblyJS Cloud (nooblyjs-apps-hero-co) is, who it is for, every screen and what v1 includes.
-tags: [hero-co, nooblyjs-cloud, steering, product]
+title: KraalCo — Product
+description: Source of truth for what KraalCo is, who it is for, every screen and what v1 includes.
+tags: [kraalco, steering, product]
 ---
 
-# NooblyJS Cloud — Product
+# KraalCo — Product
 
 > **Status:** Draft v1 · 2026-11-19, revised the same day (theme location, payments accelerator, `mount()` everywhere). Derived from the design team's style guide and the five screen mock-ups in
-> `.claude/steering/ui/` (`NooblyJS Cloud — Style Guide & Product Specification.md` and `NooblyJS Cloud.html`).
+> `.claude/steering/ui/` (`KraalCo — Style Guide & Product Specification.md` and `KraalCo.html`).
 > What it is built with is `stack.md`; the order it is built in is `roadmap.md`.
 > Numbers in the mock-ups (8 services, 3.1 vCPU, 48 GB) are **sample data** for one story (§9), not targets.
 > Anything in `[BRACKETS]` is an open decision (§11).
@@ -20,11 +20,11 @@ tags: [hero-co, nooblyjs-cloud, steering, product]
 
 ## 1. In one paragraph
 
-**NooblyJS Cloud** is a self-service hosting platform, in the same family as Heroku and Render, that runs on NooblyJS
+**KraalCo** is a self-service hosting platform, in the same family as Heroku and Render, that runs on NooblyJS
 engineering. A customer signs up (email or GitHub), connects GitHub, picks a service type, chooses a repo, a branch, a
 runtime and an instance size, and gets a live service on `https://<name>.nooblyjs.app` that redeploys on every push.
 Afterwards they watch each service's **CPU, memory, requests and bandwidth** against its limits and read its **live and
-historical logs**. The people who run NooblyJS Cloud (the operator) use the same platform's back office to see their
+historical logs**. The people who run KraalCo (the operator) use the same platform's back office to see their
 customers, talk to them and keep the fleet healthy.
 
 ## 2. Who it is for
@@ -33,8 +33,8 @@ customers, talk to them and keep the fleet healthy.
 | --- | --- | --- |
 | **Developer** (customer; "Stevie" in the mock-ups) | Ship a repo to a URL in minutes; see what each service uses and costs; read logs when something breaks. | Write Terraform, configure Nginx, SSH into a VM, pick a cloud. |
 | **Team owner** (customer) | One workspace for the team; projects per product; environments (Production, Staging); a bill they can predict. | Share one login; guess what next month costs. |
-| **Operator — platform engineer** (NooblyJS staff) | Keep the fleet of hosts healthy, add capacity per region, see failed builds across tenants. | Hand-place every customer service on a VM. |
-| **Operator — customer success / support** (NooblyJS staff) | See a customer's profile, workspaces, services and messages in one place; send the right email at the right time; respect consent. | Query the database by hand to answer "what is this customer running?". |
+| **Operator — platform engineer** (KraalCo staff) | Keep the fleet of hosts healthy, add capacity per region, see failed builds across tenants. | Hand-place every customer service on a VM. |
+| **Operator — customer success / support** (KraalCo staff) | See a customer's profile, workspaces, services and messages in one place; send the right email at the right time; respect consent. | Query the database by hand to answer "what is this customer running?". |
 
 ## 3. Product principles
 
@@ -82,7 +82,7 @@ consent and suppression flows are reviewed, §11) · the contact-centre support 
 
 ## 5. Navigation
 
-Top bar: product mark **NooblyJS Cloud**, workspace switcher (avatar initial + workspace name), user menu.
+Top bar: product mark **KraalCo**, workspace switcher (avatar initial + workspace name), user menu.
 
 Sidebar (from the mock-ups, in order), heading **Workspace**:
 
@@ -108,7 +108,7 @@ Every page is a real URL: refresh and deep links land on the same screen.
 
 - Top bar: Product · Docs · Pricing · **Sign in**.
 - Hero: eyebrow *Runs on NooblyJS Engineering*; title *From a GitHub repo to a live service, without the ops work.*;
-  lead *Connect your repository, pick what you are running and NooblyJS Cloud builds it, deploys it on every push, and
+  lead *Connect your repository, pick what you are running and KraalCo builds it, deploys it on every push, and
   shows you exactly what each service is using.*
 - *What you can launch*: the nine service types as chips.
 - Three feature rows: **Connect GitHub** (pick a repo and branch; every push deploys), **See resources** (CPU, memory and

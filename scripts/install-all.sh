@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs hero-co and the packages it links to (nooblyjs-core and three accelerators, sibling checkouts beside
+# Installs KraalCo and the packages it links to (nooblyjs-core and three accelerators, sibling checkouts beside
 # this folder, i.e. in the folder above it). npm links file: dependencies, and Node resolves a linked package's own imports from its real folder,
 # so each one needs its own node_modules: without them, start-up fails with "Cannot find module 'nooblyjs-core/...'".
 #
@@ -13,7 +13,7 @@ ROOT="$(cd "$HERE/.." && pwd)"
 install() {
   local dir="$1"
   if [ ! -f "$dir/package.json" ]; then
-    echo "Missing $dir: check out nooblyjs-core and nooblyjs-accl beside heroco-coza (in $ROOT)." >&2
+    echo "Missing $dir: check out nooblyjs-core and nooblyjs-accl beside kraalco-coza (in $ROOT)." >&2
     exit 1
   fi
   echo "==> $dir"

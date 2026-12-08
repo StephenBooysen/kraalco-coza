@@ -1,12 +1,12 @@
 ---
 inclusion: always
 type: Steering
-title: NooblyJS Cloud — Stack
-description: What NooblyJS Cloud is built with, how nooblyjs-core and the two accelerators fit underneath it, and the rules every change follows.
-tags: [hero-co, nooblyjs-cloud, steering, stack]
+title: KraalCo — Stack
+description: What KraalCo is built with, how nooblyjs-core and the two accelerators fit underneath it, and the rules every change follows.
+tags: [kraalco, steering, stack]
 ---
 
-# NooblyJS Cloud — Stack
+# KraalCo — Stack
 
 > **Status:** Draft v1 · 2026-11-19, revised the same day: the theme is `nooblyjs/styling/styles.css`, every
 > accelerator mounts with `mount()`, payments come from `nooblyjs-accl-payments`. What is built is `product.md`; the order is `roadmap.md`. Checked against
@@ -28,11 +28,11 @@ tags: [hero-co, nooblyjs-cloud, steering, stack]
 | Control plane | **nooblyjs-accl-infrastructure** via `mount()`: provider contract (mock → GCP/AWS), operations engine, VMs, deploy-from-Git, Caddy endpoints, buckets, cost catalogue, activity | Calling a cloud SDK from this repo; bypassing its operations engine |
 | Customer back office | **nooblyjs-accl-customers** via `mount()`: `customer` and `marketing` modules (customer 360, consent, audit, transactional email) | Our own CRM tables; sending email outside its send pipeline |
 | Billing | **nooblyjs-accl-payments** via `mount()`: plans, metered usage, subscriptions, invoices, card capture, dunning, refunds, ledger | Card data on our servers; our own invoice or proration logic |
-| Browser | Plain HTML + native ES modules, **Bootstrap 5.3.3** and **Bootstrap Icons 1.11.3** from `public/vendor/` (roadmap 8.7.6), the NooblyJS theme `styles.css` (verbatim copy of `nooblyjs/styling/styles.css`), `.nj-` components in `hero-co.css` (§5) | React, TypeScript, bundlers, Tailwind, any other CSS framework; hex values in components |
+| Browser | Plain HTML + native ES modules, **Bootstrap 5.3.3** and **Bootstrap Icons 1.11.3** from `public/vendor/` (roadmap 8.7.6), the NooblyJS theme `styles.css` (verbatim copy of `nooblyjs/styling/styles.css`), `.nj-` components in `kraalco.css` (§5) | React, TypeScript, bundlers, Tailwind, any other CSS framework; hex values in components |
 | Charts | Inline SVG drawn by one small local module (`public/js/charts.js`): area, stacked bar, meter | Chart libraries from a CDN |
-| Fonts | Bricolage Grotesque and Figtree from Google Fonts (the theme's `@import`); JetBrains Mono added the same way in `hero-co.css` | Inter, Roboto, Arial |
+| Fonts | Bricolage Grotesque and Figtree from Google Fonts (the theme's `@import`); JetBrains Mono added the same way in `kraalco.css` | Inter, Roboto, Arial |
 | Records | Repositories over core **dataService** (`file` in dev and tests, `mongodb` in production); the infrastructure accelerator keeps its own FsStore under `<DATA_DIR>/infrastructure` | SQLite, ORM layers, a second store of record |
-| Secrets | Env vars and customer secrets encrypted AES-256-GCM (same approach as the infrastructure accelerator's `secrets.js`, key from `HERO_SECRET_KEY` → `SETTINGS_SECRET` → `SESSION_SECRET`) | The core **settings** service for customer secrets (it reveals values over HTTP) |
+| Secrets | Env vars and customer secrets encrypted AES-256-GCM (same approach as the infrastructure accelerator's `secrets.js`, key from `KRAALCO_SECRET_KEY` → `SETTINGS_SECRET` → `SESSION_SECRET`) | The core **settings** service for customer secrets (it reveals values over HTTP) |
 | Tests | `node:test` + `node:assert`, offline on the mock cloud; Playwright for screens (desktop + phone width) | Jest/Mocha/Vitest in this repo (the accelerators keep theirs) |
 | Source control | GitHub REST API over `fetch` + webhooks (HMAC verified) | GitHub SDKs; GitLab/Bitbucket in v1 |
 
@@ -49,7 +49,7 @@ the three accelerators as `file:` links, plus a reason in the PR for anything el
 │   ├── nooblyjs-accl-infrastructure/    Noobly Cloud: VMs, deploys, endpoints, buckets; phase 8 platform hosting (ESM, mount())
 │   ├── nooblyjs-accl-customers/        customers, consent, marketing comms (CommonJS, mount())
 │   └── nooblyjs-accl-payments/         plans, usage, invoices, cards, dunning (ESM, mount(); new)
-└── heroco-coza/                         git repo, this app: NooblyJS Cloud
+└── kraalco-coza/                         git repo, this app: KraalCo
 ```
 
 `package.json` dependencies (Phase 0):
@@ -65,7 +65,7 @@ the three accelerators as `file:` links, plus a reason in the PR for anything el
 
 ### 3.1 nooblyjs-core
 
-| Core service | Used for in NooblyJS Cloud | Provider (dev → prod) |
+| Core service | Used for in KraalCo | Provider (dev → prod) |
 | --- | --- | --- |
 | `authservice` | Email + password sign-up and sessions; GitHub sign-in through the `passport` provider (`passport-github2`); personal API tokens for the CLI later | `file` → `passport` + Redis session store |
 | `logging` | App logs (not customer logs, see §4.3) | `file` → `file` + stdout |
@@ -92,7 +92,7 @@ dataDir, host, platform: { enabled: true } })`. Its events (`infrastructure.depl
 `src/platform/host.js` rather than using `createDevLauncher()`, which refuses production. Its people are the operators
 from the accounts store.
 
-What NooblyJS Cloud takes from it:
+What KraalCo takes from it:
 
 | Capability | How we use it |
 | --- | --- |
@@ -178,7 +178,7 @@ our minute scheduler (D10), a Workflow's task runs from our queue (D11), side by
   slugs from the team name (`acme`, `acme-2`), fixed when renamed. Tokens and invitations store only a SHA-256 hash.
 - **Credentials**: core `authservice` (`file` under `<DATA_DIR>/auth`) holds passwords; the person is found by email.
   The product's rule (12+ characters with a number) replaces core's on the instance (roadmap Phase 1 follow-up [core]).
-- **Sessions** (`src/platform/session.js`): `express-session` cookie `hero.sid` (HttpOnly, SameSite=Lax, Secure in
+- **Sessions** (`src/platform/session.js`): `express-session` cookie `kraalco.sid` (HttpOnly, SameSite=Lax, Secure in
   production) on core's `createSessionStore` (memory, or Redis with `REDIS_URL`); a new session id at every sign-in;
   a per-person `sessionEpoch` that a password reset bumps, signing out every other session. CSRF: double-submit
   `noobly.csrf` or a same-origin Origin, on every cookie write and on the sign-in forms.
@@ -218,7 +218,7 @@ logfmt `level`, `[TAG]` or a leading word (`INFO`, `WARN`, `ERROR`, `DEBUG`…);
 ### 4.4 Layout
 
 ```
-nooblyjs-apps-hero-co/
+kraalco-coza/
 ├── app.js                 Express app: core registry, the three accelerators, our routers, SSE, CSP
 ├── src/
 │   ├── platform/          accelerators.js (mounts the three accelerators + the infrastructure host object), workloads.js (service → workload spec)
@@ -229,7 +229,7 @@ nooblyjs-apps-hero-co/
 │   ├── routes/            /api/v1/*, /hooks/github, /events (SSE)
 │   └── seed/              the seed story (product.md §9)
 ├── public/
-│   ├── css/               styles.css (verbatim theme copy), hero-co.css
+│   ├── css/               styles.css (verbatim theme copy), kraalco.css
 │   └── js/                router.js, api.js, sse.js, charts.js, components/, pages/
 ├── test/                  node:test (unit, API, accelerator mount), ui/ (Playwright)
 └── .claude/steering/      product.md, stack.md, roadmap.md, ui/
@@ -242,7 +242,7 @@ theme (tokens, type, buttons, cards, forms, badges, pills, chips, alerts, tables
 (`src/views/css/styles.css`) and the customers accelerator (`src/shared/views/css/styles.css`) carry identical copies.
 
 - **Load order on every page:** Bootstrap 5.3.3 CSS (`/vendor/`) → Bootstrap Icons 1.11.3 (`/vendor/`) →
-  `/css/styles.css` (verbatim copy of the theme; re-copy to update, never edit) → `/css/hero-co.css`. The theme pulls
+  `/css/styles.css` (verbatim copy of the theme; re-copy to update, never edit) → `/css/kraalco.css`. The theme pulls
   Bricolage Grotesque and Figtree from Google Fonts with `@import`.
 - **CSP:** `src/platform/csp.js` (roadmap 8.7.6). Our pages get `script-src 'self'` (plus Stripe's domains for the card
   form, payments spec §10); core's and the customers accelerator's pages also get the exact third-party files they
@@ -257,7 +257,7 @@ theme (tokens, type, buttons, cards, forms, badges, pills, chips, alerts, tables
 - **Where the theme and the style guide differ** (the theme wins; raise it with the design team if it matters):
   warning soft `#FBEFC4` vs `#FBEFD2`, warning text `#6B4E00` vs `#6E4A0E`, danger soft `#FADDE2` vs `#F8DADD`, danger
   text `#8A1F35` vs `#7D1A26`; the theme's mono font is the system stack, not JetBrains Mono.
-- **What the theme does not have**, added in `public/css/hero-co.css` with the theme's tokens only: JetBrains Mono
+- **What the theme does not have**, added in `public/css/kraalco.css` with the theme's tokens only: JetBrains Mono
   (Google Fonts `@import`) for IDs, commits, URLs and logs; dark mode (`[data-bs-theme="dark"]` values for each token,
   after light mode ships); the `.nj-` components the mock-ups use (stat tile, meter, option card, repo row, instance
   tile, log viewer, status pill, stepper, sticky summary); the style guide's radius scale where it differs.
@@ -272,7 +272,7 @@ theme (tokens, type, buttons, cards, forms, badges, pills, chips, alerts, tables
 | --- | --- |
 | `PORT` | HTTP port (default `11010`) |
 | `DATA_DIR` | Records and accelerator data (default `./.application`) |
-| `SESSION_SECRET`, `HERO_SECRET_KEY` | Sessions; encryption of env vars and tokens (required in production) |
+| `SESSION_SECRET`, `KRAALCO_SECRET_KEY` | Sessions; encryption of env vars and tokens (required in production) |
 | `PUBLIC_URL`, `APP_DOMAIN` | Our base URL; the customer domain (`nooblyjs.app`) |
 | `GITHUB_APP_ID`, `GITHUB_PRIVATE_KEY`, `GITHUB_WEBHOOK_SECRET`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub connect and sign-in (sign-in uses the OAuth app's client id and secret; callback `<PUBLIC_URL>/auth/github/callback`) |
 | `AUTH_TYPE` (or the older `AUTHTYPE`) | Unset: open sign-up on `/`. `local`: accounts by invitation only (core's "Create New Account" → its register screen; the sign-up form and GitHub need an open invitation to that email). `google`: see below |
@@ -284,7 +284,7 @@ theme (tokens, type, buttons, cards, forms, badges, pills, chips, alerts, tables
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PUBLISHABLE_KEY` | Stripe for the payments accelerator when the secret key is set (it reads them itself; the CSP then allows Stripe's domains); otherwise the mock provider, which is refused in production |
 | `PAY_SIGNING_SECRET` | Signs hosted checkout and 3-D Secure links (required in production) |
 | `INFRA_PLATFORM_DOMAIN`, `INFRA_PLATFORM_DNS_ZONE` | `nooblyjs.app` and its DNS zone, for the accelerator's ingress (spec 8.4) |
-| `HERO_LOCAL_POSTGRES_URL` | An admin connection string to the Postgres server the Local network's databases live on (`postgres://postgres:<password>@127.0.0.1:5432/postgres`; D13). Only from the environment, never a file of ours. Without it the Local network offers no Postgres |
+| `KRAALCO_LOCAL_POSTGRES_URL` | An admin connection string to the Postgres server the Local network's databases live on (`postgres://postgres:<password>@127.0.0.1:5432/postgres`; D13). Only from the environment, never a file of ours. Without it the Local network offers no Postgres |
 
 ## 7. Commands
 
@@ -306,12 +306,12 @@ npm run test:ui      # Playwright, desktop + phone
 | D3 | Customers accelerator is the operator's back office | It owns customer records, consent and comms; customers sign in through core auth. |
 | D4 | Every service ships as a container image, built and run by the infrastructure accelerator's phase 8 | One deploy, metrics and log path for all runtimes, reusable by other launchers. |
 | D5 | Records in core dataService, not FsStore | Multi-tenant queries (by workspace, by status) and a MongoDB provider for production. |
-| D6 | The theme is `nooblyjs/styling/styles.css`, copied verbatim; app extras in `hero-co.css` | One theme across core, the accelerators and the apps. |
+| D6 | The theme is `nooblyjs/styling/styles.css`, copied verbatim; app extras in `kraalco.css` | One theme across core, the accelerators and the apps. |
 | D7 | Every accelerator mounts with `mount(app, eventEmitter, serviceRegistry, options)` | One loader, one shutdown path; events on one emitter. |
 | D8 | Billing is the payments accelerator; card data never touches our servers | PCI SAQ A scope; invoices, dunning and the ledger reused, not rebuilt. |
 | D9 | Metric history and logs in our own small stores on `filing`, not core `measuring` and `searching` (2026-11-22) | Core `measuring` (`default`) keeps samples in memory only, stamps each at `add()` (an agent sample carries its own time) and has no roll-ups. `searching` would index every line a second time for a word search we can answer by scanning one service's chunks in the asked window, newest first (a 5,000-line ring answers the live view). Revisit with a log volume that needs an index. |
 | D10 | Cron Jobs fire from our own minute scheduler (`src/scheduling/cron.js`, `public/js/shared/cron.js`), not core `scheduling` (2026-11-22) | Core's cron matches the server's local time (schedules are UTC, as Render's are) and a fire runs a worker script, where ours calls `workloads.runJob()` with the record's command. Its expression parser is not exported, and the browser needs the same parser to preview a schedule in words and list the next runs. One timer a second into each UTC minute, a guard against firing twice in a minute, and the platform's one-run-at-a-time rule (409) for overlaps. |
 | D11 | A Workflow's tasks run from our own queue (`src/scheduling/tasks.js`, records `hero_task_runs`), each task run a one-off container through `workloads.runJob()`, not core `workflow` (2026-11-22) | Core `workflow` runs steps as worker scripts inside our process; a customer's task is a command in their built image, isolated like any of their code. The platform job carries the concurrency (parallel runs lock per lane, spec 8.2 R6, and running jobs reserve their place on a server), so a deploy and a task run never wait on each other. Our queue keeps what the platform does not: the task, its JSON input (`TASK_INPUT`, ≤ 16 KB), retries with a backoff (10 s, doubling, at most 5 min), waiting runs past the concurrency (≤ 1,000), cancel before start, and runs triggered from code with a per-Workflow key (only its SHA-256 kept). One pump at a time, in step with the follower of the platform's job events; a 5 s tick catches missed ends and due retries. |
 | D12 | A Static Site's files are kept and served by the platform (`services.platform.staticSites`, infra spec 8.8's decision of 2026-11-22); on the Local network our proxy answers `/<workspace>/<site>/` from `staticSites.respond()` (2026-11-22) | Nothing keeps running for a site: its build runs once, the publish directory is uploaded into the platform's content-addressed store and the site switches to it in one write, so a request never mixes two deploys and a rollback is a switch with no build. The platform owns the cache headers, ETags, `_redirects`, `_headers`, the single-page-app fallback and `404.html`, so the cloud CDN adapters (8.8.3) keep the same behaviour. Our proxy adds what it adds for any app (the sandbox CSP, no cookies either way, redirects kept under the prefix) and counts requests, bytes out and cache hits (a 304 or an answer from the platform's memory) per month for the Bandwidth and Cache hit rate meters. The path prefix is the price of one origin: a site's build gets it as `BASE_PATH` (a site's variables are all build-time). |
-| D13 | Postgres and Key Value are the platform's (`services.platform.databases` and `.keyvalue`, infra specs 8.6 and 8.7, decision of 2026-11-22); ours is a service record of type `postgres` or `keyvalue` naming it, and a service's links (`links: [{ key, store, type }]`) become `{ key, link: { database \| keyvalue } }` in its run spec (2026-11-22) | On the Local network a database is a database on the operator's Postgres server (`HERO_LOCAL_POSTGRES_URL`) with a login role of the same name that owns it, a connection limit from its plan, and CONNECT taken from everyone else; containers reach it only through the agent's relay on the workspace's own Docker network, which drops sources outside that network's subnet and forwards a connection only for one of the workspace's databases as its own role (TLS is declined on that hop, which never leaves the machine). A Key Value store is a Valkey container on the workspace's network with a password, a memory limit and an eviction policy, answering on a private name only that network resolves; its keys live in memory (no persistence locally, so nothing to back up). Backups are `pg_dump` files: daily at the chosen UTC time and on demand, 7 kept; a restore makes a new database. No point-in-time recovery, replicas or HA locally: those are the cloud adapters' (8.6.2, 8.6.3). The connection string is never kept by us: the platform puts it in the linked variable when a container starts, and the page shows it only after the name is typed (audited). |
+| D13 | Postgres and Key Value are the platform's (`services.platform.databases` and `.keyvalue`, infra specs 8.6 and 8.7, decision of 2026-11-22); ours is a service record of type `postgres` or `keyvalue` naming it, and a service's links (`links: [{ key, store, type }]`) become `{ key, link: { database \| keyvalue } }` in its run spec (2026-11-22) | On the Local network a database is a database on the operator's Postgres server (`KRAALCO_LOCAL_POSTGRES_URL`) with a login role of the same name that owns it, a connection limit from its plan, and CONNECT taken from everyone else; containers reach it only through the agent's relay on the workspace's own Docker network, which drops sources outside that network's subnet and forwards a connection only for one of the workspace's databases as its own role (TLS is declined on that hop, which never leaves the machine). A Key Value store is a Valkey container on the workspace's network with a password, a memory limit and an eviction policy, answering on a private name only that network resolves; its keys live in memory (no persistence locally, so nothing to back up). Backups are `pg_dump` files: daily at the chosen UTC time and on demand, 7 kept; a restore makes a new database. No point-in-time recovery, replicas or HA locally: those are the cloud adapters' (8.6.2, 8.6.3). The connection string is never kept by us: the platform puts it in the linked variable when a container starts, and the page shows it only after the name is typed (audited). |
 | D14 | Billing is a flat monthly price per paid service, billed by the hour it exists (2026-11-23): each hour, one service-hour per paid, non-suspended service (`hero:<service>:<hour>` keys, so a repeat is a duplicate), from our own service records rather than `services.platform.usage()`; one billing account per workspace (`externalRef` the workspace id, the owner's email) with one subscription holding every current metered price | The Summary's *Estimated / mo* is the price the customer saw, and a whole month of hours is exactly that price (the exit check's 5% holds at 0%). Starter, Key Value Starter and Static Sites are free; a paid plan without a card is a 402 `card_required`, answered by the *Add a card* prompt. After the last dunning attempt (`pay.account.delinquent`) paid workload services are suspended (`suspendedBy: 'billing'`) and the owner is emailed; paying (`pay.account.reinstated`) resumes them. The prices live in the payments catalogue, so an operator's price change reaches the forms. Resource metering (CPU, memory, bandwidth) can follow when the platform's usage feed exists. |

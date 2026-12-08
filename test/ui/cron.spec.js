@@ -1,5 +1,5 @@
 // Roadmap 5.3, desktop and phone: create a Cron Job (the schedule previewed in words as it is typed), run it now, see
-// the run and its log, change its schedule, and scale it by type only. The in-process agent (HERO_LOCAL_AGENT=mock)
+// the run and its log, change its schedule, and scale it by type only. The in-process agent (KRAALCO_LOCAL_AGENT=mock)
 // runs the job; test/jobs.test.js covers the scheduler and the numbers.
 import { test, expect } from '@playwright/test';
 

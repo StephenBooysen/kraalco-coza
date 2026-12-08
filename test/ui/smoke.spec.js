@@ -105,12 +105,12 @@ test('operators reach the back office and each accelerator from the rail of the 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Back office');
   const rail = page.getByRole('navigation', { name: 'NooblyJS systems' });
   await expect(rail.locator('.rail__item')).toHaveText(['Customers', 'Marketing', 'Payments', 'Infrastructure']);
-  await expect(page.locator('.hero-accelerator')).toHaveCount(4);
-  await expect(page.locator('.hero-accelerator', { hasText: 'Payments' }).getByRole('link', { name: 'Open Payments' })).toHaveAttribute('href', '/payments');
+  await expect(page.locator('.kraalco-accelerator')).toHaveCount(4);
+  await expect(page.locator('.kraalco-accelerator', { hasText: 'Payments' }).getByRole('link', { name: 'Open Payments' })).toHaveAttribute('href', '/payments');
   await noHorizontalScroll(page);
 
   // Each button shows its accelerator's own page beside the rail, without reloading the frame.
-  const embedded = page.frameLocator('iframe.hero-embed');
+  const embedded = page.frameLocator('iframe.kraalco-embed');
   await rail.getByRole('link', { name: 'Customers' }).click();
   await expect(page).toHaveURL(/\/customers$/);
   await expect(rail.getByRole('link', { name: 'Customers' })).toHaveAttribute('aria-current', 'page');
@@ -165,7 +165,7 @@ test('sign up with email through the form: field errors, then the new workspace 
 test('Continue with GitHub signs up through the mock GitHub and lands in a workspace', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Continue with GitHub' }).click();
-  await expect(page.getByRole('heading', { name: 'Authorize NooblyJS Cloud' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Authorize KraalCo' })).toBeVisible();
   await page.getByRole('button', { name: 'octo-dev' }).click();
   await expect(page).toHaveURL(/\/w\/octo-developer$/);
   await expect(page.locator('.nj-workspace-switch')).toContainText('Octo Developer');
@@ -176,7 +176,7 @@ test('sign in is nooblyjs-core\'s login page: back to the page you wanted; a wro
   const problems = watch(page);
   await page.goto(`${WS}/settings`, { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveURL(/\/services\/authservice\/views\/login\.html\?returnUrl=%2Fw%2Fexclusivity-life%2Fsettings$/);
-  await expect(page.locator('#app-name')).toHaveText('NooblyJS Cloud');
+  await expect(page.locator('#app-name')).toHaveText('KraalCo');
   await page.getByLabel('Email').fill('stevie@exclusivity.life');
   await page.getByLabel('Password').fill('not the password 1');
   await page.getByRole('button', { name: 'Sign In' }).click();

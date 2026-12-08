@@ -98,7 +98,7 @@ export const PAGES = {
 
 export function notFound() {
   return {
-    title: 'Not found · NooblyJS Cloud',
+    title: 'Not found · KraalCo',
     content: html`<section class="nj-hero">${emptyState({ icon: 'signpost-split', title: 'There is nothing here', text: 'The page may have moved, or you may not have access to it.', action: html`<a class="btn btn-secondary" href="/">Go home</a>` })}</section>`,
   };
 }

@@ -39,7 +39,7 @@ test('/health/ready answers 200 while the records store answers, and says which 
 
 const shared = process.env.MONGODB_URL && process.env.REDIS_URL;
 test('a sign-in survives a restart: the session in Redis, the person in MongoDB', { skip: !shared && 'needs MONGODB_URL and REDIS_URL' }, async () => {
-  const config = { mongodbDatabase: `hero_test_restart_${process.pid}`, redisUrl: process.env.REDIS_URL, sessionSecret: 'a test secret that both processes share' };
+  const config = { mongodbDatabase: `kraalco_test_restart_${process.pid}`, redisUrl: process.env.REDIS_URL, sessionSecret: 'a test secret that both processes share' };
   const first = await startApp({ cards: false, config });
   const jar = cookieJar();
   let second;

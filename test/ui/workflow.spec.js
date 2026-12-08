@@ -1,6 +1,6 @@
 // Roadmap 5.4, desktop and phone: create a Workflow (task rows, runs at once), run a task with JSON input, read the
 // run and its log, change the tasks, make a trigger key, and see the meters on the dashboard. The in-process agent
-// (HERO_LOCAL_AGENT=mock) runs the tasks; test/tasks.test.js covers the queue, retries and the key.
+// (KRAALCO_LOCAL_AGENT=mock) runs the tasks; test/tasks.test.js covers the queue, retries and the key.
 import { test, expect } from '@playwright/test';
 
 const WS = '/w/exclusivity-life';

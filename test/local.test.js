@@ -30,8 +30,8 @@ const until = async (fn, ms = 3000) => {
 test('public Git URLs and our cookies', () => {
   assert.equal(publicGitUrl('https://github.com/render-examples/express-hello-world'), 'https://github.com/render-examples/express-hello-world');
   for (const bad of ['http://github.com/a/b', 'https://u:p@github.com/a/b', 'https://github.com/a/b?x=1', 'git@github.com:a/b.git', 'https://github.com/../etc', 'file:///etc']) assert.equal(publicGitUrl(bad), null, bad);
-  assert.equal(stripOurCookies('hero.sid=abc; theme=dark; noobly.csrf=x'), 'theme=dark');
-  assert.equal(stripOurCookies('hero.sid=abc'), null);
+  assert.equal(stripOurCookies('kraalco.sid=abc; theme=dark; noobly.csrf=x'), 'theme=dark');
+  assert.equal(stripOurCookies('kraalco.sid=abc'), null);
 });
 
 test('a web service from a public Git URL in Local network: Live, at /<workspace>/<service>/, with its logs', async () => {
@@ -82,12 +82,12 @@ test('the proxy: /<workspace>/<service>/… reaches the instance without our coo
       res.writeHead(302, { location: '/there' });
       return res.end();
     }
-    res.writeHead(200, { 'content-type': 'text/html', 'set-cookie': 'hero.sid=planted; Path=/', 'content-security-policy': "default-src *" });
+    res.writeHead(200, { 'content-type': 'text/html', 'set-cookie': 'kraalco.sid=planted; Path=/', 'content-security-policy': "default-src *" });
     res.end('<!doctype html><title>Hello from Render!</title><script>document.cookie</script>');
   });
   await new Promise((r) => app.listen(port, '127.0.0.1', r));
   try {
-    const page = await fetch(`${t.base}/exclusivity-life/hello/?q=1`, { headers: { cookie: 'hero.sid=secret-session; noobly.csrf=tok; theme=dark' } });
+    const page = await fetch(`${t.base}/exclusivity-life/hello/?q=1`, { headers: { cookie: 'kraalco.sid=secret-session; noobly.csrf=tok; theme=dark' } });
     assert.equal(page.status, 200);
     assert.match(await page.text(), /Hello from Render!/);
     assert.deepEqual(seen.at(-1), { url: '/?q=1', cookie: 'theme=dark', prefix: '/exclusivity-life/hello/' });
