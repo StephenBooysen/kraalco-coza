@@ -10,7 +10,7 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "start": "node --env-file-if-exists=.env app.js --development",
+    "start": "node --env-file-if-exists=.env app.js --production",
     "dev": "nodemon --watch src --watch public --watch app.js --exec \"node --env-file-if-exists=.env\" app.js --development",
     "seed": "node --env-file-if-exists=.env app.js --development --seed",
     "test": "node --test --test-force-exit \"test/**/*.test.js\"",

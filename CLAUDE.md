@@ -28,7 +28,7 @@ this machine and answers at `<base URL>/<workspace>/<service>/` (`src/routes/pro
 app, its cookies are dropped, its pages are sandboxed). The start-up admin gets a workspace of their own.
 
 Development people (created on first start in development: `NODE_ENV=development` or `test`, which `npm start`,
-`npm run dev` and `npm run seed` assume when it is unset; password `development-only-1`): `stevie` (workspace
+`npm run dev` and `npm run seed` assume when it is unset; `npm start` forces `production`, so its checks run; password `development-only-1`): `stevie` (workspace
 exclusivity-life), `amara` (amara-labs), `ops-platform` (operator, infra Owner), `ops-support` (operator, infra Viewer).
 Tests call as a person with the `X-Dev-Person` header (id or email), or sign in with a cookie jar (`test/helpers.js`).
 "Continue with GitHub" uses the mock GitHub at `/dev/github` unless `GITHUB_CLIENT_ID` is set. `AUTH_TYPE` (or

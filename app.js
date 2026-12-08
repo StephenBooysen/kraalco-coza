@@ -1,22 +1,26 @@
 // KraalCo: starts the app (src/app.js) on PORT (default 11010).
 //
-//   npm start                  http://localhost:11010 (sign up at /, or /dev/login in development)
+//   npm start                  http://localhost:11010 with the production checks (the secrets must be set)
+//   npm run dev                http://localhost:11010 with the development defaults (mock payments, mock GitHub, /dev/login)
 //   npm run seed [-- --reset]  writes the seed story (infrastructure, then services and GitHub) into DATA_DIR and exits
 //   node app.js --operator <email> <platform|support|none>   grants (or removes) an operator role and exits
 //   node app.js --backup <folder>              writes a backup of DATA_DIR (and MongoDB) and exits (app stopped)
 //   node app.js --restore <backup> [--force]   puts a backup back into DATA_DIR (and MongoDB) and exits (app stopped)
 //
-// --development (npm start, npm run dev, npm run seed) stands for NODE_ENV=development when neither the environment
-// nor .env sets it. Without it, an unset NODE_ENV runs with no development sign-in and no sample data (roadmap 8.7.3);
+// --production (npm start) sets NODE_ENV=production whatever .env says. --development (npm run dev, npm run seed) stands
+// for NODE_ENV=development when neither the environment nor .env sets it. Without it, an unset NODE_ENV runs with no development sign-in and no sample data (roadmap 8.7.3);
 // the image runs `node app.js` with NODE_ENV=production.
 import fs from 'node:fs/promises';
 import { createApp } from './src/app.js';
-import { loadConfig, ROOT } from './src/config.js';
+import { dropBlankEnv, loadConfig, ROOT } from './src/config.js';
 import { backup, restore } from './src/platform/backup.js';
 import { installFaultHandlers, jsonLine } from './src/platform/observe.js';
 
 const argv = process.argv.slice(2);
 const args = new Set(argv);
+dropBlankEnv();
+// --production (npm start) always runs the production checks, whatever .env says (npm start validates the secrets).
+if (args.has('--production')) process.env.NODE_ENV = 'production';
 if (args.has('--development') && !process.env.NODE_ENV) process.env.NODE_ENV = 'development';
 const config = loadConfig();
 

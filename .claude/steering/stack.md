@@ -191,8 +191,8 @@ our minute scheduler (D10), a Workflow's task runs from our queue (D11), side by
   workspace, the sign-up checkbox on the consent ledger (`source: form`, the checkbox text as evidence), and the
   `cloud-*` transactional templates (created and approved at start if missing; operators may edit them).
 - **Development**: `/dev/login`, the `X-Dev-Person` header and the people in `people.js` (password
-  `development-only-1`) exist only with `NODE_ENV=development` or `test` (`npm start` assumes development when it is
-  unset; `node app.js` does not). Any other value refuses to start. Operators: `node app.js --operator <email> <role>`, with the app stopped (one
+  `development-only-1`) exist only with `NODE_ENV=development` or `test` (`npm run dev` assumes development when it is
+  unset; `npm start` forces `production`, so its checks run; `node app.js` does neither). Any other value refuses to start. Operators: `node app.js --operator <email> <role>`, with the app stopped (one
   process per `DATA_DIR`: `src/platform/lock.js`).
 
 ### 4.2 Live data

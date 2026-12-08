@@ -315,8 +315,8 @@ creation; a declined card is retried and the owner is emailed each time; a paid 
   - [x] 8.7.3 **Development sign-in fails closed** (S1). `/dev/login`, `X-Dev-Person`, the mock GitHub and Google and
     the development people only with `NODE_ENV=development` or `test`; an unknown `NODE_ENV` (`prod`) refuses to
     start, and so does an unset one with an `https://` `PUBLIC_URL` (tests).
-    *`configProblem()`; `npm start`, `npm run dev` and `npm run seed` pass `--development`, which stands for an unset
-    `NODE_ENV`; `node app.js` (the image) does not.*
+    *`configProblem()`; `npm run dev` and `npm run seed` pass `--development`, which stands for an unset `NODE_ENV`; `npm start`
+    passes `--production`, which forces it; `node app.js` (the image) does neither. Blank `.env` values count as unset.*
   - [x] 8.7.4 **Every secret has its own key, and the mock cloud stays out of production** (S6, P7). Production
     refuses to start without `INFRA_SECRET_KEY` and `SETTINGS_SECRET` (no fallback to `SESSION_SECRET`), or with the
     `mock` provider unless `INFRA_ALLOW_MOCK=1`; `production.md` lists every variable.

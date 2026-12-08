@@ -9,6 +9,16 @@ export const DEFAULT_PORT = 11010;
 export const NODE_ENVS = ['development', 'test', 'production'];
 
 /**
+ * A blank value (KEY= in .env) is unset: the accelerators read `??`, so an empty PAY_SIGNING_SECRET would stop them
+ * using their development default. Removes every blank variable from env (app.js does this before anything reads it).
+ * @param {NodeJS.ProcessEnv} [env]
+ */
+export function dropBlankEnv(env = process.env) {
+  for (const [key, value] of Object.entries(env)) if (value === '') delete env[key];
+  return env;
+}
+
+/**
  * @param {NodeJS.ProcessEnv} [env]
  * @returns {{ port: number, dataDir: string, production: boolean, publicUrl: string, appDomain: string,
  *   trustProxy: boolean, devSignIn: boolean, cxTrackingSecret: string|undefined, sessionSecret: string|undefined,
